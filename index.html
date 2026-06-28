@@ -606,13 +606,16 @@ section:nth-child(even){background:var(--bg2)}
 .rcd-row .val.pass{color:#4ade80}
 
 /* ── WEBSITE TEMPLATES ──────────────────────────────────── */
-.template-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem;margin-top:1.5rem}
-.template-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:transform 0.2s,border-color 0.2s}
-.template-card:hover{transform:translateY(-4px);border-color:var(--blue)}
-.template-img{height:120px;display:flex;align-items:center;justify-content:center;font-family:var(--heading-font);font-size:1.6rem;letter-spacing:2px;color:rgba(255,255,255,0.7);position:relative}
-.tpl-label{position:absolute;bottom:8px;right:8px;font-family:var(--body-font);font-size:0.65rem;font-weight:600;background:rgba(0,0,0,0.4);color:#fff;padding:3px 8px;border-radius:4px;letter-spacing:1px}
-.template-info{padding:1rem}
-.template-info h4{font-size:0.9rem;font-weight:700;margin-bottom:0.25rem}
+.template-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:2rem}
+@media(min-width:768px){.template-grid{grid-template-columns:repeat(3,1fr)}}
+.template-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:transform 0.3s ease,border-color 0.3s ease,box-shadow 0.3s ease;box-shadow:var(--soft-shadow)}
+.template-card:hover{transform:translateY(-6px);border-color:var(--blue);box-shadow:0 16px 48px rgba(26,86,219,0.2)}
+.template-img{height:clamp(220px,55vw,360px);display:flex;align-items:center;justify-content:center;font-family:var(--heading-font);font-size:1.6rem;letter-spacing:2px;color:rgba(255,255,255,0.7);position:relative;overflow:hidden;background-size:contain;background-position:center;background-repeat:no-repeat}
+.template-img img{width:100%;height:100%;object-fit:contain;display:block;transition:transform 0.45s cubic-bezier(0.2,0.8,0.2,1);filter:brightness(0.95)}
+.template-card:hover .template-img img{transform:scale(1.05);filter:brightness(1)}
+.tpl-label{position:absolute;bottom:12px;right:12px;font-family:var(--body-font);font-size:0.75rem;font-weight:700;background:rgba(0,0,0,0.5);color:#fff;padding:6px 12px;border-radius:6px;letter-spacing:1.2px;text-transform:uppercase;backdrop-filter:blur(8px)}
+.template-info{padding:1.25rem}
+.template-info h4{font-size:0.9rem;font-weight:700;margin-bottom:0.25rem;color:var(--text)}
 .template-info p{font-size:0.78rem;color:var(--muted)}
 
 /* template switcher demo */
@@ -1331,53 +1334,23 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:2rem;tex
   <div class="container">
     <div class="reveal">
       <div class="section-tag" data-bn="ডাইনামিক ওয়েবসাইট" data-en="Dynamic Website">ডাইনামিক ওয়েবসাইট</div>
-      <h2 class="section-title"><span class="accent">মাল্টি</span><br><span data-bn="টেমপ্লেট সিস্টেম" data-en="Template System">টেমপ্লেট সিস্টেম</span></h2>
+      <h2 class="section-title"><span class="accent">মাল্টি টেমপ্লেট সিস্টেম</span><br></h2>
       <p class="section-desc" data-bn="এই প্রথম মাল্টি টেমপ্লেট ডাইনামিক ওয়েবসাইট যা শতভাগ সরকারি নির্দেশনা মোতাবেক ডিজাইন করা। ইউজার মাত্র ১ ক্লিকে পছন্দমতো ওয়েবসাইট টেমপ্লেট পরিবর্তন করতে পারবে।" data-en="The first multi-template dynamic website fully designed according to government guidelines. Users can change the website template with just 1 click.">এই প্রথম মাল্টি টেমপ্লেট ডাইনামিক ওয়েবসাইট — ১ ক্লিকে টেমপ্লেট পরিবর্তন। শতভাগ সরকারি নির্দেশনা মোতাবেক।</p>
     </div>
     <div class="template-grid reveal">
       <div class="template-card">
-        <div class="template-img" style="background:linear-gradient(135deg,#1a3a7a,#0d1f4a)">SCHOOL<div class="tpl-label">Template 01</div></div>
+        <div class="template-img" style="background:linear-gradient(135deg,#1a3a7a,#0d1f4a)"> <img src="./assest/theme1.png" alt="Template 01" loading="lazy"> <div class="tpl-label">Template 01</div></div>
         <div class="template-info"><h4>Template 01</h4><p>Government Authorized School/College/University Template</p></div>
       </div>
       <div class="template-card">
-        <div class="template-img" style="background:linear-gradient(135deg,#1a5c3a,#0d3a22)">COLLEGE<div class="tpl-label">Template 02</div></div>
+        <div class="template-img" style="background:linear-gradient(135deg,#1a5c3a,#0d3a22)"><img src="./assest/theme2.png" alt="Template 02" loading="lazy"><div class="tpl-label">Template 02</div></div>
         <div class="template-info"><h4>Template 02</h4><p>Government Authorized College Template</p></div>
       </div>
      
     </div>
 
     <!-- Live Template Switcher -->
-    <div class="reveal" style="margin-top:2.5rem">
-      <div class="tsd-header">
-        <span style="font-size:0.78rem;color:var(--muted)">লাইভ প্রিভিউ — ১ ক্লিকে টেমপ্লেট পরিবর্তন করুন</span>
-        <div class="tsd-btns">
-          <button class="tsd-btn active" onclick="switchTpl(this,'school')">স্কুল</button>
-          <button class="tsd-btn" onclick="switchTpl(this,'college')">কলেজ</button>
-          <button class="tsd-btn" onclick="switchTpl(this,'madrasa')">মাদ্রাসা</button>
-        </div>
-      </div>
-      <div class="tsd-preview">
-        <div class="tsd-nav" id="tplNav" style="background:#1a3a7a">
-          <span class="tsd-nav-logo" id="tplLogo">🏫 স্কুল পোর্টাল</span>
-          <div class="tsd-nav-links"><span>হোম</span><span>পরিচিতি</span><span>ভর্তি</span><span>নোটিশ</span></div>
-        </div>
-        <div class="tsd-body">
-          <div class="tsd-hero">
-            <div class="tsd-school-name" id="tplName">Model Government High School</div>
-            <div class="tsd-school-sub" id="tplSub">Dhaka, Bangladesh</div>
-            <div class="tsd-hero-btns">
-              <button class="tsd-hero-btn" id="tplBtn1" style="background:var(--red)">অনলাইন ভর্তি</button>
-              <button class="tsd-hero-btn outline">রেজাল্ট দেখুন</button>
-            </div>
-          </div>
-          <div class="tsd-stats-row">
-            <div class="tsd-stat"><div class="tsd-stat-n" id="tplS1">2,500+</div><div class="tsd-stat-l">শিক্ষার্থী</div></div>
-            <div class="tsd-stat"><div class="tsd-stat-n">85+</div><div class="tsd-stat-l">শিক্ষক</div></div>
-            <div class="tsd-stat"><div class="tsd-stat-n">98%</div><div class="tsd-stat-l">পাশের হার</div></div>
-          </div>
-        </div>
-      </div>
-    </div>
+  
 
     <!-- Static vs Dynamic table -->
     <div style="margin-top:2.5rem" class="reveal">

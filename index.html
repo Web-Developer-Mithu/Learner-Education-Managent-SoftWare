@@ -1,0 +1,1485 @@
+cat > /mnt/user-data/outputs/smartsoft_learner.html << 'HTMLEOF'
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark" data-lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Smart Soft Limited — LEARNER Education ERP & Digital Institution Management System. বাংলাদেশের শীর্ষস্থানীয় শিক্ষা প্রযুক্তি প্রতিষ্ঠান।">
+<title>Smart Soft Limited — LEARNER Education ERP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;900&family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ── RESET & TOKENS ─────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#FF3A5C;
+  --red-dim:#cc2e49;
+  --gold:#F0A500;
+  --blue:#1A56DB;
+  --blue-2:#59a8ff;
+  --blue-dim:#1040a8;
+  --teal:#00C4B4;
+  --green:#22b878;
+  --navy:#071a3f;
+  --cyan:#20c7bc;
+
+  /* dark theme */
+  --bg:#0A0A0F;
+  --bg2:#111118;
+  --bg3:#18181f;
+  --surface:rgba(255,255,255,0.04);
+  --surface-2:rgba(255,255,255,0.07);
+  --border:rgba(255,255,255,0.08);
+  --line:rgba(255,255,255,0.1);
+  --text:#F0F0F5;
+  --ink:#F0F0F5;
+  --muted:#888899;
+  --heading-font:'Bebas Neue',sans-serif;
+  --body-font:'Outfit',sans-serif;
+  --bangla-font:'Hind Siliguri','Tiro Bangla',serif;
+  --radius:16px;
+  --glow:0 0 40px rgba(255,58,92,0.18);
+  --shadow:0 24px 70px rgba(0,0,0,0.34);
+  --soft-shadow:0 12px 34px rgba(0,0,0,0.24);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+[data-theme="light"]{
+  --bg:#F5F5FA;
+  --bg2:#EBEBF2;
+  --bg3:#DEDEE8;
+  --surface:rgba(0,0,0,0.04);
+  --surface-2:rgba(0,0,0,0.07);
+  --border:rgba(0,0,0,0.09);
+  --line:rgba(0,0,0,0.09);
+  --text:#0A0A1A;
+  --ink:#0A0A1A;
+  --muted:#55556A;
+  --glow:0 0 40px rgba(255,58,92,0.1);
+  --shadow:0 24px 70px rgba(21,52,94,0.13);
+  --soft-shadow:0 12px 34px rgba(21,52,94,0.08);
+}
+
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{
+  font-family:var(--body-font);
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  transition:background 0.4s,color 0.4s;
+}
+body.bn{font-family:var(--bangla-font)}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block;height:auto;border-radius:12px}
+img.responsive-img{width:100%;height:auto;max-width:100%;display:block;border-radius:12px}
+.nav-logo img{width:56px;height:auto;display:block;border-radius:8px}
+.hero-img{width:min(480px,100%);height:auto;margin:1.75rem auto 0;display:block;border-radius:20px}
+h1,h2,h3,h4,h5,h6{margin:0}
+p{margin:0}
+
+/* noise overlay */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:999;opacity:0.4;
+}
+
+/* progress bar */
+.progress{
+  position:fixed;z-index:998;inset:0 auto auto 0;
+  width:var(--progress,0%);height:3px;
+  background:linear-gradient(90deg,var(--red),var(--gold),var(--teal));
+  box-shadow:0 0 18px rgba(255,58,92,0.42);
+}
+
+/* ── NAV ───────────────────────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(1rem,5vw,3rem);height:64px;
+  background:rgba(10,10,15,0.88);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  transition:background 0.4s;
+}
+[data-theme="light"] nav{background:rgba(245,245,250,0.9)}
+.nav-logo{
+  display:flex;align-items:center;gap:0.6rem;
+  font-family:var(--heading-font);font-size:1.35rem;letter-spacing:1px;
+  color:var(--red);
+}
+.nav-logo-sub{color:var(--text);font-size:0.75rem;letter-spacing:2px;font-family:var(--body-font);font-weight:600;text-transform:uppercase}
+.nav-links{display:none;gap:0.15rem;align-items:center}
+@media(min-width:900px){.nav-links{display:flex}}
+.nav-links a{
+  padding:0.35rem 0.7rem;border-radius:8px;font-size:0.75rem;font-weight:500;
+  color:var(--muted);transition:color 0.2s,background 0.2s;letter-spacing:0.5px;text-transform:uppercase;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--text);background:var(--surface)}
+.nav-controls{display:flex;gap:0.5rem;align-items:center}
+.btn-ctrl{
+  border:1px solid var(--border);background:var(--surface);color:var(--text);
+  padding:0.35rem 0.85rem;border-radius:8px;cursor:pointer;font-size:0.78rem;
+  font-family:var(--body-font);font-weight:600;letter-spacing:0.5px;
+  transition:all 0.2s;
+}
+.btn-ctrl:hover{border-color:var(--red);color:var(--red)}
+.menu-btn{display:flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0}
+@media(min-width:900px){.menu-btn{display:none}}
+
+/* mobile drawer */
+.mobile-drawer{
+  position:fixed;z-index:90;inset:66px 12px auto 12px;
+  background:var(--bg2);border:1px solid var(--border);border-radius:12px;
+  padding:10px;display:grid;gap:4px;
+  opacity:0;transform:translateY(-8px);pointer-events:none;
+  transition:opacity .2s var(--ease),transform .2s var(--ease);
+  box-shadow:var(--shadow);
+}
+.mobile-drawer.open{opacity:1;transform:none;pointer-events:auto}
+.mobile-drawer a{
+  padding:12px 14px;border-radius:8px;color:var(--muted);font-weight:500;font-size:0.85rem;
+  transition:background 0.15s,color 0.15s;display:block;
+}
+.mobile-drawer a:hover{background:var(--surface);color:var(--text)}
+
+/* ── HERO ──────────────────────────────────────────────── */
+#hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  text-align:center;padding:7rem 2rem 5rem;
+  position:relative;overflow:hidden;
+}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hbc{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.1}
+.hbc1{width:600px;height:600px;background:var(--red);top:-200px;left:-150px}
+.hbc2{width:500px;height:500px;background:var(--blue);bottom:-100px;right:-100px}
+.hbc3{width:300px;height:300px;background:var(--gold);top:40%;left:50%;transform:translate(-50%,-50%)}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  color:var(--red);font-size:0.72rem;font-weight:700;letter-spacing:3px;
+  text-transform:uppercase;margin-bottom:1.5rem;
+  border:1px solid rgba(255,58,92,0.35);padding:0.3rem 1rem;border-radius:100px;
+  animation:fadeUp 0.8s 0.2s both;
+}
+.hero-title{
+  font-family:var(--heading-font);font-size:clamp(3.5rem,9vw,8rem);
+  line-height:0.95;letter-spacing:2px;animation:fadeUp 0.8s 0.35s both;
+}
+.hero-title .accent{color:var(--red)}
+.hero-title .accent2{color:var(--gold)}
+.hero-sub{
+  font-size:clamp(1rem,2vw,1.2rem);color:var(--muted);
+  max-width:640px;margin:1.5rem auto;line-height:1.75;font-weight:300;
+  animation:fadeUp 0.8s 0.5s both;
+}
+.hero-cta{
+  display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;
+  animation:fadeUp 0.8s 0.65s both;margin-bottom:2.5rem;
+}
+.btn-primary{
+  background:var(--red);color:#fff;padding:0.85rem 2rem;
+  border-radius:12px;font-weight:700;font-size:0.9rem;
+  transition:transform 0.2s,box-shadow 0.2s;letter-spacing:0.5px;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(255,58,92,0.4)}
+.btn-outline{
+  border:1px solid var(--border);color:var(--text);padding:0.85rem 2rem;
+  border-radius:12px;font-weight:500;font-size:0.9rem;
+  transition:all 0.2s;background:var(--surface);
+  display:inline-flex;align-items:center;gap:6px;
+}
+.btn-outline:hover{border-color:var(--red);color:var(--red)}
+.hero-stats{
+  display:flex;gap:2.5rem;justify-content:center;flex-wrap:wrap;
+  animation:fadeUp 0.8s 0.8s both;
+}
+.hero-stat{text-align:center}
+.hero-stat-num{font-family:var(--heading-font);font-size:2.5rem;color:var(--red);letter-spacing:1px;line-height:1}
+.hero-stat-label{font-size:0.7rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:0.25rem}
+
+/* ── SECTION SHELL ─────────────────────────────────────── */
+.container{max-width:1200px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem)}
+section{padding:6rem 0}
+section:nth-child(even){background:var(--bg2)}
+.section-tag{
+  display:inline-block;font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;
+  font-weight:700;color:var(--red);margin-bottom:0.75rem;
+}
+.section-title{
+  font-family:var(--heading-font);font-size:clamp(2.2rem,5vw,4rem);
+  line-height:1;letter-spacing:1px;margin-bottom:1rem;
+}
+.section-title .accent{color:var(--red)}
+.section-title .accent2{color:var(--gold)}
+.section-desc{font-size:1rem;color:var(--muted);max-width:600px;line-height:1.8;margin-bottom:2.5rem}
+
+/* ── ABOUT ─────────────────────────────────────────────── */
+.about-grid{display:grid;gap:3rem;align-items:start}
+@media(min-width:760px){.about-grid{grid-template-columns:1fr 1fr}}
+.about-text p{color:var(--muted);line-height:1.9;margin-bottom:1rem;font-size:0.95rem}
+.about-pillars{display:flex;flex-direction:column;gap:1rem;margin-top:1.5rem}
+.pillar-item{
+  display:flex;align-items:flex-start;gap:1rem;
+  padding:1.25rem;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);transition:border-color 0.2s;
+}
+.pillar-item:hover{border-color:var(--red)}
+.pillar-icon{font-size:1.5rem;flex-shrink:0}
+.pillar-item h4{font-size:0.9rem;font-weight:700;margin-bottom:0.25rem}
+.pillar-item p{font-size:0.8rem;color:var(--muted)}
+.about-cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.stat-card{
+  background:var(--red);color:#fff;padding:1.5rem;border-radius:var(--radius);text-align:center;
+}
+.stat-card.blue{background:var(--blue)}
+.stat-card.teal{background:var(--teal);color:#111}
+.stat-card.gold{background:var(--gold);color:#111}
+.stat-card-num{font-family:var(--heading-font);font-size:2.2rem;letter-spacing:1px}
+.stat-card-label{font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;opacity:0.85;margin-top:0.2rem}
+
+/* ── LEARNER ERP MODULES ────────────────────────────────── */
+.learner-center-badge{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--blue),var(--blue-dim));
+  color:#fff;border-radius:50%;width:120px;height:120px;
+  font-family:var(--heading-font);font-size:2rem;text-align:center;
+  margin:0 auto 2rem;box-shadow:0 0 40px rgba(26,86,219,0.4);letter-spacing:1px;
+}
+.learner-center-badge span{font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;opacity:0.85}
+.flower-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;
+}
+.flower-card{
+  background:linear-gradient(180deg,rgba(255,255,255,0.03),transparent);
+  border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.5rem;display:flex;flex-direction:column;gap:0.5rem;
+  transition:transform 0.35s,box-shadow 0.35s,border-color 0.2s;
+  position:relative;overflow:hidden;backdrop-filter:blur(6px);
+}
+.flower-card::before{
+  content:'';position:absolute;inset:0;opacity:0;pointer-events:none;
+  background:linear-gradient(135deg,rgba(26,86,219,0.07),transparent);
+  transition:opacity 0.25s;
+}
+.flower-card:hover::before{opacity:1}
+.flower-card:hover{border-color:var(--blue);transform:translateY(-5px);box-shadow:var(--glow)}
+.flower-icon{
+  width:52px;height:52px;border-radius:12px;
+  background:linear-gradient(135deg,rgba(26,86,219,0.14),rgba(0,196,180,0.07));
+  display:flex;align-items:center;justify-content:center;font-size:1.3rem;
+  margin-bottom:0.5rem;flex-shrink:0;
+}
+.flower-card h4{font-size:0.95rem;font-weight:700}
+.flower-card p{font-size:0.8rem;color:var(--muted);line-height:1.6}
+.tag-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:0.75rem}
+.tag{
+  padding:4px 9px;border:1px solid var(--border);border-radius:99px;
+  background:var(--surface);color:var(--muted);font-size:0.7rem;font-weight:600;
+}
+
+/* core modules mini grid */
+.modules-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0.75rem;margin-top:2rem}
+.mod-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.25rem;transition:border-color 0.2s,transform 0.2s;
+}
+.mod-card:hover{border-color:var(--teal);transform:translateY(-3px)}
+.mod-icon{font-size:1.6rem;margin-bottom:0.6rem}
+.mod-card h4{font-size:0.85rem;font-weight:700;margin-bottom:0.25rem}
+.mod-card p{font-size:0.75rem;color:var(--muted);line-height:1.5}
+
+/* transformation band */
+.transform-band{
+  position:relative;overflow:hidden;color:#fff;
+  border:1px solid var(--line);border-radius:var(--radius);
+  background:radial-gradient(circle at 85% 0%,rgba(32,199,188,.28),transparent 25rem),
+             linear-gradient(135deg,var(--navy),#12336f);
+  box-shadow:var(--shadow);margin:2rem 0;
+}
+.transform-inner{position:relative;display:grid;gap:2rem;padding:2.5rem}
+@media(min-width:760px){.transform-inner{grid-template-columns:1fr 1fr}}
+.transform-band p{color:rgba(255,255,255,.75)}
+.flow-steps{display:grid;gap:0.75rem}
+.flow-step-item{
+  display:flex;align-items:center;gap:10px;padding:12px;
+  border:1px solid rgba(255,255,255,.13);border-radius:8px;
+  background:rgba(255,255,255,.08);font-weight:500;font-size:0.85rem;
+}
+.flow-step-item b{
+  min-width:26px;height:26px;display:grid;place-items:center;
+  border-radius:6px;color:#93c7ff;background:rgba(147,199,255,.14);font-weight:800;
+}
+
+/* ── DASHBOARD CARD ─────────────────────────────────────── */
+.dashboard-card{
+  position:relative;padding:1.5rem;border:1px solid var(--border);
+  border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow);overflow:hidden;
+}
+.dashboard-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(26,86,219,.08),transparent 44%,rgba(32,199,188,.08));
+  pointer-events:none;
+}
+.db-top{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding-bottom:1rem;border-bottom:1px solid var(--border);margin-bottom:1rem;
+}
+.db-brand{display:flex;align-items:center;gap:8px;font-family:var(--heading-font);font-size:1.3rem;letter-spacing:1px;color:var(--blue-2)}
+.db-badge{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 10px;
+  border-radius:99px;background:rgba(34,184,120,.12);color:var(--green);font-size:0.72rem;font-weight:700;
+}
+.db-badge i{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px rgba(34,184,120,.15)}
+.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.metric-box{
+  border:1px solid var(--border);border-radius:8px;padding:12px;background:var(--surface);
+}
+.metric-box span{color:var(--muted);font-size:0.72rem;font-weight:600;display:block;margin-bottom:6px}
+.metric-box strong{display:block;font-size:1.8rem;font-weight:900;letter-spacing:-0.04em;line-height:1}
+.mini-lines{border:1px solid var(--border);border-radius:8px;padding:10px;background:var(--surface);display:grid;gap:6px}
+.mini-line{
+  display:flex;justify-content:space-between;gap:12px;padding:8px 10px;
+  border-radius:6px;background:var(--surface-2);color:var(--muted);font-size:0.8rem;font-weight:500;
+}
+.mini-line strong{color:var(--text)}
+
+/* trust row */
+.trust-row{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:1.5rem}
+@media(min-width:560px){.trust-row{grid-template-columns:repeat(4,1fr)}}
+.trust-item{
+  padding:14px 10px;border:1px solid var(--border);border-radius:8px;
+  background:var(--surface);text-align:center;
+}
+.trust-item strong{display:block;font-family:var(--heading-font);font-size:1.8rem;letter-spacing:0.5px;color:var(--red)}
+.trust-item span{display:block;margin-top:4px;color:var(--muted);font-size:0.7rem;font-weight:600}
+
+/* ── ATTENDANCE ─────────────────────────────────────────── */
+.compare-grid{display:grid;gap:1.5rem;margin-top:2rem}
+@media(min-width:760px){.compare-grid{grid-template-columns:1fr 1fr}}
+.compare-col{border-radius:var(--radius);overflow:hidden}
+.compare-header{
+  padding:1rem 1.5rem;font-weight:700;font-size:0.85rem;letter-spacing:1px;text-transform:uppercase;
+}
+.compare-header.bad{background:#3a1820;color:#ff7a8a}
+.compare-header.good{background:#0e2e2a;color:var(--teal)}
+[data-theme="light"] .compare-header.bad{background:#fde8eb}
+[data-theme="light"] .compare-header.good{background:#e0f5f2}
+.compare-body{background:var(--surface);border:1px solid var(--border);border-top:none;border-radius:0 0 var(--radius) var(--radius)}
+.compare-item{
+  padding:0.85rem 1.25rem;border-bottom:1px solid var(--border);
+  font-size:0.83rem;color:var(--muted);line-height:1.5;display:flex;gap:0.75rem;align-items:flex-start;
+}
+.compare-item:last-child{border-bottom:none}
+.compare-item .ci-icon{flex-shrink:0;font-size:0.9rem;margin-top:2px}
+.hazira-flow{
+  display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-top:2.5rem;
+}
+.flow-node{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.25rem 1.5rem;text-align:center;min-width:140px;flex:1;max-width:190px;
+  transition:border-color 0.2s;
+}
+.flow-node:hover{border-color:var(--teal)}
+.flow-node-icon{font-size:1.75rem;margin-bottom:0.5rem}
+.flow-node h5{font-size:0.85rem;font-weight:700;margin-bottom:0.25rem}
+.flow-node p{font-size:0.75rem;color:var(--muted)}
+.flow-arrow{color:var(--muted);font-size:1.3rem;display:flex;align-items:center}
+
+/* Hazira device animation */
+.hazira-scene{
+  display:flex;align-items:center;justify-content:center;gap:3rem;flex-wrap:wrap;
+  padding:2.5rem;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);margin-top:2rem;
+}
+.hazira-device{
+  width:110px;flex-shrink:0;
+  background:linear-gradient(180deg,#1a1a22,#111116);
+  border:2px solid #2a2a35;border-radius:18px;padding:10px 8px 12px;
+  box-shadow:0 0 30px rgba(255,58,92,0.15),inset 0 1px 0 rgba(255,255,255,0.05);
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+}
+.hd-camera-bar{display:flex;gap:6px;margin-bottom:4px}
+.hd-cam{width:7px;height:7px;border-radius:50%;background:#2a2a35;border:1px solid #3a3a4a}
+.hd-screen{
+  width:100%;background:#0d0d14;border-radius:10px;padding:8px 6px;border:1px solid #2a2a35;
+  min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  position:relative;overflow:hidden;
+}
+.hd-scan-ring{
+  width:44px;height:44px;border-radius:50%;
+  border:2px solid var(--teal);border-top-color:transparent;
+  animation:spinRing 1.5s linear infinite;margin-bottom:3px;position:relative;
+}
+.hd-scan-ring::after{
+  content:'';position:absolute;inset:4px;border-radius:50%;
+  border:1px solid rgba(0,196,180,0.3);border-top-color:transparent;
+  animation:spinRing 1s linear infinite reverse;
+}
+@keyframes spinRing{to{transform:rotate(360deg)}}
+.hd-face-icon{position:absolute;font-size:1rem;animation:fadePulse 2s ease-in-out infinite}
+@keyframes fadePulse{0%,100%{opacity:0.4}50%{opacity:1}}
+.hd-time{font-size:0.55rem;color:var(--teal);font-family:var(--heading-font);letter-spacing:1px}
+.hd-name{font-size:0.5rem;color:var(--text);font-weight:600}
+.hd-status{font-size:0.48rem;color:#4ade80;background:rgba(74,222,128,0.1);padding:2px 5px;border-radius:3px;border:1px solid rgba(74,222,128,0.2);animation:statusPop 0.5s 1.5s both}
+@keyframes statusPop{from{opacity:0;transform:scale(0.8)}to{opacity:1;transform:scale(1)}}
+.hd-fp-area{width:28px;height:28px;border-radius:5px;background:#161620;border:1px solid #2a2a35;display:flex;align-items:center;justify-content:center;font-size:0.65rem;color:var(--muted)}
+.hd-brand{font-size:0.4rem;color:var(--red);letter-spacing:1px;font-weight:700;text-transform:uppercase}
+.hazira-pulse-line{display:flex;align-items:center;gap:10px}
+.hpl-dot{width:9px;height:9px;border-radius:50%;background:var(--teal);animation:dotPulse 1.2s ease-in-out infinite;opacity:0}
+.hpl-dot.d2{animation-delay:0.3s}.hpl-dot.d3{animation-delay:0.6s}
+@keyframes dotPulse{0%,100%{opacity:0;transform:scale(0.5)}50%{opacity:1;transform:scale(1)}}
+.hazira-phone{
+  width:120px;flex-shrink:0;background:#1a1a22;border:2px solid #2a2a35;
+  border-radius:22px;padding:6px 5px 10px;box-shadow:0 0 30px rgba(26,86,219,0.15);
+}
+.hp-notch{width:36px;height:5px;background:#2a2a35;border-radius:3px;margin:0 auto 4px}
+.hp-screen{background:#0d0d14;border-radius:14px;padding:6px;min-height:120px}
+.hp-status-bar{font-size:0.42rem;color:var(--muted);text-align:center;margin-bottom:6px;letter-spacing:0.5px}
+.hp-notif{
+  display:flex;gap:5px;align-items:flex-start;
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);
+  border-radius:7px;padding:5px 5px;margin-bottom:4px;
+  animation:notifSlide 0.5s ease both;
+}
+.hp-notif.n1{animation-delay:1.5s}.hp-notif.n2{animation-delay:2.2s}
+@keyframes notifSlide{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.hp-notif-icon{font-size:0.75rem}
+.hp-notif-title{font-size:0.43rem;font-weight:700;color:var(--text)}
+.hp-notif-body{font-size:0.38rem;color:var(--muted);line-height:1.4;margin-top:1px}
+.hp-notif-time{font-size:0.36rem;color:var(--muted);white-space:nowrap}
+.hp-home-bar{width:32px;height:3px;background:#2a2a35;border-radius:2px;margin:5px auto 0}
+
+/* attendance report mini */
+.att-report{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-top:1.5rem}
+.att-report-header{display:flex;justify-content:space-between;align-items:center;padding:0.85rem 1.25rem;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:0.5rem}
+.att-report-title{font-size:0.82rem;font-weight:700}
+.att-badges{display:flex;gap:0.5rem}
+.att-badge{padding:3px 10px;border-radius:6px;font-size:0.72rem;font-weight:700}
+.att-badge.green{background:rgba(74,222,128,0.12);color:#4ade80;border:1px solid rgba(74,222,128,0.2)}
+.att-badge.red{background:rgba(255,58,92,0.12);color:var(--red);border:1px solid rgba(255,58,92,0.2)}
+.att-table{overflow-x:auto}
+.att-row{display:grid;grid-template-columns:60px 1fr 1fr 80px 80px;padding:0.6rem 1.25rem;font-size:0.78rem;border-bottom:1px solid var(--border);gap:0.5rem}
+.att-row:last-child{border-bottom:none}
+.att-row.thead{background:var(--surface-2);color:var(--muted);font-weight:600;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.5px}
+.att-row .green{color:#4ade80}
+.att-row .red{color:var(--red)}
+.att-row .orange{color:var(--gold)}
+.badge-p{background:rgba(74,222,128,0.1);color:#4ade80;padding:2px 7px;border-radius:4px;font-size:0.7rem;font-weight:700;display:inline-block}
+.badge-a{background:rgba(255,58,92,0.1);color:var(--red);padding:2px 7px;border-radius:4px;font-size:0.7rem;font-weight:700;display:inline-block}
+.badge-l{background:rgba(240,165,0,0.1);color:var(--gold);padding:2px 7px;border-radius:4px;font-size:0.7rem;font-weight:700;display:inline-block}
+
+/* ── FEES ───────────────────────────────────────────────── */
+.fees-highlight{
+  background:linear-gradient(135deg,rgba(26,86,219,0.1),rgba(0,196,180,0.07));
+  border:1px solid rgba(26,86,219,0.2);border-radius:var(--radius);
+  padding:1.5rem;margin-bottom:2rem;font-size:0.95rem;line-height:1.8;color:var(--muted);
+}
+.fees-highlight strong{color:var(--text)}
+.fees-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0.85rem;margin-top:1.5rem}
+.fees-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.25rem;text-align:center;transition:border-color 0.2s,transform 0.2s;
+}
+.fees-card:hover{border-color:var(--blue);transform:translateY(-3px)}
+.fees-card-icon{font-size:1.8rem;margin-bottom:0.5rem}
+.fees-card h4{font-size:0.85rem;font-weight:700;margin-bottom:0.3rem}
+.fees-card p{font-size:0.75rem;color:var(--muted)}
+
+/* bank card (Sonali) */
+.bank-card{
+  padding:2rem;color:#fff;overflow:hidden;
+  background:radial-gradient(circle at 82% 12%,rgba(240,185,77,.22),transparent 16rem),
+             linear-gradient(135deg,#06245f,#0a5bd9);
+  border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);box-shadow:var(--shadow);
+  margin-bottom:1.5rem;
+}
+.bank-card small{
+  display:inline-flex;padding:6px 10px;border-radius:99px;
+  background:rgba(255,255,255,.13);color:rgba(255,255,255,.82);font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+}
+.bank-card h3{margin-top:14px;font-size:clamp(1.4rem,4vw,2.2rem);font-weight:900;line-height:1.2}
+.bank-card p{margin-top:10px;color:rgba(255,255,255,.74);line-height:1.65;font-size:0.9rem}
+.payment-chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:1.25rem}
+@media(min-width:560px){.payment-chips{grid-template-columns:repeat(4,1fr)}}
+.pay-chip{
+  padding:10px;border-radius:8px;background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.13);font-size:0.8rem;font-weight:600;text-align:center;
+}
+
+/* ── RESULT ─────────────────────────────────────────────── */
+.result-grid{display:grid;gap:2rem;align-items:start}
+@media(min-width:760px){.result-grid{grid-template-columns:1fr 1fr}}
+.result-features{display:grid;gap:0.75rem}
+.result-feature{
+  display:flex;gap:0.85rem;align-items:flex-start;
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1rem;
+}
+.result-feature .icon{font-size:1.3rem;flex-shrink:0}
+.result-feature h5{font-size:0.88rem;font-weight:700;margin-bottom:0.25rem}
+.result-feature p{font-size:0.78rem;color:var(--muted);line-height:1.5}
+.result-media-grid{display:grid;grid-template-columns:1fr;gap:1rem}
+@media(min-width:640px){.result-media-grid{grid-template-columns:repeat(2,1fr)}}
+.result-media-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;position:relative;box-shadow:var(--soft-shadow);transition:transform 0.35s var(--ease),box-shadow 0.35s var(--ease),border-color 0.2s ease;animation:fadeUp 0.7s both}
+.result-media-card:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 18px 40px rgba(26,86,219,0.16);border-color:rgba(255,58,92,0.35)}
+.result-media-card img{width:100%;height:260px;object-fit:contain;background:linear-gradient(135deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02));display:block;transition:transform 0.45s var(--ease),filter 0.35s ease;padding:0.75rem}
+.result-media-card:hover img{transform:scale(1.03);filter:saturate(1.08)}
+.result-media-info{padding:0.9rem 1rem;border-top:1px solid var(--border)}
+.result-media-info h6{font-size:0.84rem;font-weight:700;margin-bottom:0.25rem}
+.result-media-info p{font-size:0.74rem;color:var(--muted);line-height:1.45}
+.report-card-demo{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;
+}
+.rcd-header{background:linear-gradient(135deg,var(--blue),var(--blue-dim));color:#fff;padding:0.85rem 1.25rem;font-size:0.82rem;font-weight:700}
+.rcd-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:0.6rem 1.25rem;border-bottom:1px solid var(--border);font-size:0.8rem;
+}
+.rcd-row:last-child{border-bottom:none}
+.rcd-row .label{color:var(--muted)}
+.rcd-row .val{font-weight:600}
+.rcd-row .val.gold{color:var(--gold)}
+.rcd-row .val.pass{color:#4ade80}
+
+/* ── WEBSITE TEMPLATES ──────────────────────────────────── */
+.template-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem;margin-top:1.5rem}
+.template-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:transform 0.2s,border-color 0.2s}
+.template-card:hover{transform:translateY(-4px);border-color:var(--blue)}
+.template-img{height:120px;display:flex;align-items:center;justify-content:center;font-family:var(--heading-font);font-size:1.6rem;letter-spacing:2px;color:rgba(255,255,255,0.7);position:relative}
+.tpl-label{position:absolute;bottom:8px;right:8px;font-family:var(--body-font);font-size:0.65rem;font-weight:600;background:rgba(0,0,0,0.4);color:#fff;padding:3px 8px;border-radius:4px;letter-spacing:1px}
+.template-info{padding:1rem}
+.template-info h4{font-size:0.9rem;font-weight:700;margin-bottom:0.25rem}
+.template-info p{font-size:0.78rem;color:var(--muted)}
+
+/* template switcher demo */
+.tsd-header{display:flex;justify-content:space-between;align-items:center;padding:0 0 0.75rem;flex-wrap:wrap;gap:0.5rem}
+.tsd-btns{display:flex;gap:0.4rem}
+.tsd-btn{background:var(--surface);border:1px solid var(--border);color:var(--muted);padding:0.35rem 0.9rem;border-radius:8px;cursor:pointer;font-size:0.78rem;font-family:var(--body-font);font-weight:600;transition:all 0.2s}
+.tsd-btn.active,.tsd-btn:hover{border-color:var(--red);color:var(--red)}
+.tsd-preview{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.tsd-nav{display:flex;justify-content:space-between;align-items:center;padding:0.6rem 1rem}
+.tsd-nav-logo{font-weight:700;font-size:0.85rem;color:#fff}
+.tsd-nav-links{display:flex;gap:0.75rem}
+.tsd-nav-links span{font-size:0.72rem;color:rgba(255,255,255,0.7);cursor:pointer}
+.tsd-body{padding:1.5rem;background:var(--bg)}
+.tsd-hero{margin-bottom:1rem}
+.tsd-school-name{font-family:var(--heading-font);font-size:1.2rem;letter-spacing:0.5px;margin-bottom:0.25rem}
+.tsd-school-sub{font-size:0.75rem;color:var(--muted);margin-bottom:0.75rem}
+.tsd-hero-btns{display:flex;gap:0.6rem}
+.tsd-hero-btn{padding:0.4rem 0.9rem;border-radius:7px;font-size:0.75rem;font-weight:700;cursor:pointer;background:var(--red);color:#fff;border:none;transition:opacity 0.2s}
+.tsd-hero-btn.outline{background:transparent;border:1px solid var(--border);color:var(--text)}
+.tsd-stats-row{display:flex;gap:1.5rem;flex-wrap:wrap}
+.tsd-stat{text-align:center}
+.tsd-stat-n{font-family:var(--heading-font);font-size:1.3rem;letter-spacing:1px;color:var(--red)}
+.tsd-stat-l{font-size:0.65rem;color:var(--muted);letter-spacing:1px}
+
+/* vs table */
+.vs-table{width:100%;border-collapse:collapse;font-size:0.82rem;margin-top:0.75rem}
+.vs-table th,.vs-table td{padding:0.75rem 1rem;border:1px solid var(--border);text-align:left}
+.vs-table thead th{background:var(--surface);font-weight:700;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.5px}
+.vs-table thead th:last-child{color:var(--teal)}
+.vs-table td{color:var(--muted)}
+.vs-table td:last-child{color:var(--text)}
+.vs-table tr:hover td{background:var(--surface)}
+
+/* ── SECURITY ───────────────────────────────────────────── */
+.security-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.25rem;margin-top:1.5rem}
+.security-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.5rem;transition:all 0.3s;
+}
+.security-card:hover{border-color:var(--teal);transform:translateY(-2px)}
+.sc-icon{font-size:1.8rem;margin-bottom:0.75rem}
+.security-card h4{font-size:0.9rem;font-weight:700;margin-bottom:0.4rem}
+.security-card p{font-size:0.78rem;color:var(--muted);line-height:1.6}
+.campus-icons{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:0.75rem;margin-top:1rem}
+.campus-icon-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;text-align:center;font-size:1.6rem}
+.campus-icon-card h4{font-size:0.75rem;font-weight:600;color:var(--muted);margin-top:0.4rem}
+
+/* ── TIMELINE (Implementation) ──────────────────────────── */
+.timeline{position:relative;display:grid;gap:1rem}
+.timeline::before{content:'';position:absolute;top:20px;bottom:20px;left:19px;width:2px;background:linear-gradient(var(--blue),var(--teal),var(--gold));border-radius:99px}
+@media(min-width:760px){.timeline{grid-template-columns:repeat(2,1fr)}.timeline::before{display:none}}
+.timeline-step{position:relative;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start}
+.step-num{
+  position:relative;z-index:1;width:40px;height:40px;display:grid;place-items:center;
+  border:1px solid var(--border);border-radius:50%;color:var(--blue);
+  background:var(--bg2);box-shadow:var(--soft-shadow);font-weight:900;font-family:var(--heading-font);
+}
+.step-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem}
+.step-card h3{font-size:0.95rem;font-weight:700;margin-bottom:0.4rem}
+.step-card p{color:var(--muted);font-size:0.8rem;line-height:1.6}
+
+/* ── BENEFITS ────────────────────────────────────────────── */
+.benefits-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.25rem}
+.benefit-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.5rem;transition:transform 0.2s,border-color 0.2s,box-shadow 0.2s;
+}
+.benefit-card:hover{transform:translateY(-3px);border-color:rgba(26,86,219,.3);box-shadow:var(--shadow)}
+.benefit-icon{
+  width:44px;height:44px;display:grid;place-items:center;border-radius:10px;
+  background:rgba(26,86,219,.1);color:var(--blue-2);margin-bottom:0.85rem;font-size:1.2rem;
+}
+.benefit-card h3{font-size:0.92rem;font-weight:700;margin-bottom:0.4rem}
+.benefit-card p{font-size:0.8rem;color:var(--muted);line-height:1.65}
+
+/* ── COMPANY / ABOUT SMART SOFT ─────────────────────────── */
+.company-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem}
+.company-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.5rem;transition:transform 0.2s,border-color 0.2s;
+}
+.company-card:hover{transform:translateY(-3px);border-color:rgba(26,86,219,.3)}
+.company-card .icon{width:44px;height:44px;display:grid;place-items:center;border-radius:10px;background:rgba(26,86,219,.1);color:var(--blue-2);margin-bottom:0.85rem;font-size:1.2rem}
+.company-card h3{font-size:0.92rem;font-weight:700;margin-bottom:0.4rem}
+.company-card p{font-size:0.8rem;color:var(--muted);line-height:1.65}
+
+/* ── DOCS ───────────────────────────────────────────────── */
+.docs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.25rem;margin-top:1.5rem}
+.doc-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.5rem;text-align:center;transition:border-color 0.2s;
+}
+.doc-card:hover{border-color:var(--gold)}
+.doc-icon{font-size:2rem;margin-bottom:0.75rem}
+.doc-card h4{font-size:0.88rem;font-weight:700;margin-bottom:0.25rem}
+.doc-card p{font-size:0.78rem;color:var(--muted);margin-bottom:0.75rem}
+.verified-badge{
+  display:inline-block;background:rgba(74,222,128,0.12);color:#4ade80;
+  border:1px solid rgba(74,222,128,0.25);padding:4px 10px;border-radius:5px;font-size:0.72rem;font-weight:700;letter-spacing:1px;
+}
+
+/* ── PARTNERS ────────────────────────────────────────────── */
+.partners-grid{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-top:1.5rem}
+.partner-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.25rem 1.5rem;text-align:center;flex:1;min-width:130px;max-width:170px;
+  transition:border-color 0.2s,transform 0.2s;
+}
+.partner-card:hover{border-color:var(--teal);transform:translateY(-2px)}
+.partner-card .p-icon{font-size:1.6rem;margin-bottom:0.5rem}
+.partner-card h5{font-size:0.85rem;font-weight:700;margin-bottom:0.2rem}
+.partner-card p{font-size:0.72rem;color:var(--muted)}
+
+/* ── CONTACT / CLOSING ──────────────────────────────────── */
+#closing{
+  min-height:70vh;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  text-align:center;padding:6rem 2rem;
+  background:var(--bg);position:relative;overflow:hidden;
+}
+.closing-bg{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(255,58,92,0.06) 0%,transparent 65%);pointer-events:none}
+.closing-title{
+  font-family:var(--heading-font);font-size:clamp(4rem,12vw,9rem);
+  line-height:0.9;letter-spacing:2px;animation:fadeUp 0.8s both;
+}
+.closing-title .line2{color:var(--red)}
+.closing-name{font-size:1rem;font-weight:300;color:var(--muted);margin-top:1.5rem;letter-spacing:2px}
+.closing-links{display:flex;gap:1.25rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem}
+.closing-link{
+  display:flex;align-items:center;gap:0.5rem;
+  background:var(--surface);border:1px solid var(--border);
+  padding:0.6rem 1.25rem;border-radius:10px;font-size:0.85rem;font-weight:500;
+  transition:all 0.2s;
+}
+.closing-link:hover{border-color:var(--red);color:var(--red)}
+.contact-grid{display:grid;gap:1rem}
+@media(min-width:760px){.contact-grid{grid-template-columns:1fr 1fr 1fr}}
+.contact-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;text-align:center;transition:border-color 0.2s}
+.contact-item:hover{border-color:var(--red)}
+.contact-item .c-icon{font-size:1.5rem;margin-bottom:0.5rem}
+.contact-item span{display:block;font-size:0.7rem;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:0.4rem}
+.contact-item strong{font-size:0.9rem}
+
+/* ── FOOTER ─────────────────────────────────────────────── */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:2rem;text-align:center;font-size:0.78rem;color:var(--muted)}
+
+/* ── ANIMATIONS ─────────────────────────────────────────── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.float-anim{animation:float 6s ease-in-out infinite}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 0.7s,transform 0.7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:opacity 0.7s,transform 0.7s}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(40px);transition:opacity 0.7s,transform 0.7s}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+
+/* scroll hint */
+.scroll-hint{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:0.4rem;
+  color:var(--muted);font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;
+  animation:bounce 2s infinite;
+}
+.scroll-hint::after{content:'';width:1px;height:36px;background:linear-gradient(to bottom,var(--red),transparent)}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .reveal,.reveal-left,.reveal-right{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Progress bar -->
+<div class="progress"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <rect x="2" y="2" width="9" height="9" rx="2" fill="var(--red)"/>
+      <rect x="13" y="2" width="9" height="9" rx="2" fill="var(--red)" opacity="0.5"/>
+      <rect x="2" y="13" width="9" height="9" rx="2" fill="var(--red)" opacity="0.5"/>
+      <rect x="13" y="13" width="9" height="9" rx="2" fill="var(--red)"/>
+    </svg>
+   <img class="nav-logo-img" src="assest/smaortsoft_logo.jpeg" alt="Smart Soft logo" srcset="">
+  </div>
+  <div class="nav-links">
+    <a href="#about" data-bn="পরিচিতি" data-en="About">পরিচিতি</a>
+    <a href="#learner" data-bn="লার্নার ERP" data-en="Learner ERP">লার্নার ERP</a>
+    <a href="#attendance" data-bn="হাজিরা" data-en="Attendance">হাজিরা</a>
+    <a href="#fees" data-bn="ফিস" data-en="Fees">ফিস</a>
+    <a href="#result" data-bn="রেজাল্ট" data-en="Result">রেজাল্ট</a>
+    <a href="#website" data-bn="ওয়েবসাইট" data-en="Website">ওয়েবসাইট</a>
+    <a href="#security" data-bn="সিকিউরিটি" data-en="Security">সিকিউরিটি</a>
+    <a href="#closing" data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</a>
+  </div>
+  <div class="nav-controls">
+    <button class="btn-ctrl" id="langToggle">EN</button>
+    <button class="btn-ctrl" id="themeToggle">☀️</button>
+    <button class="btn-ctrl menu-btn" id="menuToggle" aria-label="Menu">☰</button>
+  </div>
+</nav>
+<div class="mobile-drawer" id="mobileDrawer">
+  <a href="#about">পরিচিতি / About</a>
+  <a href="#learner">লার্নার ERP</a>
+  <a href="#attendance">হাজিরা / Attendance</a>
+  <a href="#fees">ফিস / Fees</a>
+  <a href="#result">রেজাল্ট / Result</a>
+  <a href="#website">ওয়েবসাইট</a>
+  <a href="#security">সিকিউরিটি / Security</a>
+  <a href="#closing">যোগাযোগ / Contact</a>
+</div>
+
+<!-- ═══════════════════════ HERO ═══════════════════════ -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hbc hbc1"></div>
+    <div class="hbc hbc2"></div>
+    <div class="hbc hbc3"></div>
+  </div>
+  <div class="hero-eyebrow" data-bn="শিক্ষার ডিজিটাল রূপান্তর" data-en="Digital Transformation of Education">শিক্ষার ডিজিটাল রূপান্তর</div>
+ 
+   <img class="hero-img" src="assest/LearnEr_logo.png" alt="LEARnEr logo" srcset="">
+  <p class="hero-sub" data-bn="বাংলাদেশের শীর্ষস্থানীয় শিক্ষা প্রযুক্তি প্রতিষ্ঠান। LEARNER Education System — দেশের সেরা ERP সফটওয়্যার। স্কুল, কলেজ, মাদ্রাসা ও বিশ্ববিদ্যালয়ের জন্য সম্পূর্ণ ডিজিটাল সমাধান।" data-en="Bangladesh's leading EdTech company. LEARNER Education System — the nation's premier ERP software. Complete digital solution for schools, colleges, madrasas and universities.">বাংলাদেশের শীর্ষস্থানীয় শিক্ষা প্রযুক্তি প্রতিষ্ঠান। LEARNER Education System — দেশের সেরা ERP সফটওয়্যার।</p>
+  <div class="hero-cta">
+    <a href="#learner" class="btn-primary" data-bn="🎓 লার্নার ERP দেখুন" data-en="🎓 Explore Learner ERP">🎓 লার্নার ERP দেখুন</a>
+    <a href="#closing" class="btn-outline" data-bn="📞 যোগাযোগ করুন" data-en="📞 Contact Us">📞 যোগাযোগ করুন</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-num">5000+</div><div class="hero-stat-label" data-bn="সন্তুষ্ট ক্লায়েন্ট" data-en="Satisfied Clients">সন্তুষ্ট ক্লায়েন্ট</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">9+</div><div class="hero-stat-label" data-bn="বছরের অভিজ্ঞতা" data-en="Years Experience">বছরের অভিজ্ঞতা</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">2015</div><div class="hero-stat-label" data-bn="প্রতিষ্ঠাকাল" data-en="Founded">প্রতিষ্ঠাকাল</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">100%</div><div class="hero-stat-label" data-bn="সরকারি নির্দেশনা অনুযায়ী" data-en="Govt. Compliant">সরকারি নির্দেশনা</div></div>
+  </div>
+  <div class="scroll-hint" data-bn="নিচে স্ক্রল করুন" data-en="Scroll">SCROLL</div>
+</section>
+
+<!-- ═══════════════════════ ABOUT ═══════════════════════ -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text reveal-left">
+        <div class="section-tag" data-bn="পরিচিতি" data-en="About Us">পরিচিতি</div>
+        <h2 class="section-title" data-bn="আমরা কারা" data-en="Who We <span class='accent'>Are</span>">আমরা <span class="accent">কারা</span></h2>
+        <p data-bn="Smart Soft Limited একটি উদ্ভাবনী প্রযুক্তি প্রতিষ্ঠান যা ব্যবসা ও ব্যক্তিদের দ্রুতগতির ডিজিটাল বিশ্বে এগিয়ে যেতে সহায়তা করে। শিক্ষা থেকে ব্যবসা, স্বাস্থ্য ও স্থানীয় সরকার পর্যন্ত — আমরা প্রযুক্তির মাধ্যমে জটিলতাকে সহজ করি।" data-en="Smart Soft Limited is an innovative technology company that empowers businesses and individuals to thrive in a rapidly evolving digital landscape. From Education to Business, Health and Local Government — we simplify complexity through technology.">Smart Soft Limited একটি উদ্ভাবনী প্রযুক্তি প্রতিষ্ঠান যা ব্যবসা ও ব্যক্তিদের দ্রুতগতির ডিজিটাল বিশ্বে এগিয়ে যেতে সহায়তা করে।</p>
+        <p data-bn="সফটওয়্যার, ইন্টিগ্রেটেড ডিভাইস, নিরাপত্তা-নজরদারি, আইটি পণ্য, প্রশিক্ষণ ও হার্ডওয়্যার — আমাদের সমাধান আজকের চাহিদা পূরণ করে এবং আগামীর চ্যালেঞ্জের জন্য প্রস্তুত।" data-en="Software, integrated devices, security-surveillance, IT products, training and hardware — our solutions meet today's needs and prepare for tomorrow's challenges.">সফটওয়্যার, ইন্টিগ্রেটেড ডিভাইস, নিরাপত্তা-নজরদারি, আইটি পণ্য, প্রশিক্ষণ ও হার্ডওয়্যার — আমাদের সমাধান আজকের চাহিদা পূরণ করে।</p>
+        <div class="about-pillars">
+          <div class="pillar-item">
+            <div class="pillar-icon">🎯</div>
+            <div><h4 data-bn="বৈচিত্র্য ও অন্তর্ভুক্তি" data-en="Diversity & Inclusion">বৈচিত্র্য ও অন্তর্ভুক্তি</h4><p data-bn="সকলের জন্য সমান সুযোগ" data-en="Equal opportunity for all">সকলের জন্য সমান সুযোগ</p></div>
+          </div>
+          <div class="pillar-item">
+            <div class="pillar-icon">🔧</div>
+            <div><h4 data-bn="সেলস · সাপোর্ট · সার্ভিস" data-en="Sales · Support · Service">সেলস · সাপোর্ট · সার্ভিস</h4><p data-bn="সম্পূর্ণ ৩৬০° সহায়তা" data-en="Complete 360° support">সম্পূর্ণ ৩৬০° সহায়তা</p></div>
+          </div>
+          <div class="pillar-item">
+            <div class="pillar-icon">👨‍💼</div>
+            <div><h4 style="color:var(--red)" data-bn="হাসান মাহমুদ" data-en="Hasan Mahmud">হাসান মাহমুদ</h4><p data-bn="ম্যানেজিং ডিরেক্টর, Smart Soft Limited" data-en="Managing Director, Smart Soft Limited">ম্যানেজিং ডিরেক্টর, Smart Soft Limited</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="about-cards">
+          <div class="stat-card"><div class="stat-card-num">9+</div><div class="stat-card-label" data-bn="বছরের অভিজ্ঞতা" data-en="Years Experience">বছরের অভিজ্ঞতা</div></div>
+          <div class="stat-card blue"><div class="stat-card-num">2015</div><div class="stat-card-label" data-bn="প্রতিষ্ঠাকাল" data-en="Founded Since">প্রতিষ্ঠাকাল</div></div>
+          <div class="stat-card teal"><div class="stat-card-num">5000+</div><div class="stat-card-label" data-bn="সন্তুষ্ট ক্লায়েন্ট" data-en="Satisfied Clients">সন্তুষ্ট ক্লায়েন্ট</div></div>
+          <div class="stat-card gold"><div class="stat-card-num">100%</div><div class="stat-card-label" data-bn="সরকারি কমপ্লায়েন্ট" data-en="Govt. Compliant">সরকারি কমপ্লায়েন্ট</div></div>
+        </div>
+        <!-- Mini dashboard preview -->
+        <div class="dashboard-card float-anim reveal" style="margin-top:1.25rem">
+          <div class="db-top">
+            <div class="db-brand">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 19V9l8-5 8 5v10" stroke="var(--blue-2)" stroke-width="2" stroke-linejoin="round"/><path d="M9 22v-8h6v8" stroke="var(--teal)" stroke-width="2" stroke-linejoin="round"/></svg>
+              LEARNER
+            </div>
+            <span class="db-badge"><i></i> ERP Live</span>
+          </div>
+          <div class="metric-grid">
+            <div class="metric-box"><span data-bn="উপস্থিতি" data-en="Attendance">উপস্থিতি</span><strong>98%</strong></div>
+            <div class="metric-box"><span data-bn="ফি যাচাই" data-en="Fee Verify">ফি যাচাই</span><strong>Auto</strong></div>
+          </div>
+          <div class="mini-lines">
+            <div class="mini-line"><span data-bn="সোনালী ব্যাংক গেটওয়ে" data-en="Sonali Bank Gateway">সোনালী ব্যাংক গেটওয়ে</span><strong data-bn="নিরাপদ" data-en="Secure">নিরাপদ</strong></div>
+            <div class="mini-line"><span data-bn="SMS সিস্টেম" data-en="SMS System">SMS সিস্টেম</span><strong data-bn="তাৎক্ষণিক" data-en="Instant">তাৎক্ষণিক</strong></div>
+            <div class="mini-line"><span data-bn="ফলাফল ইঞ্জিন" data-en="Result Engine">ফলাফল ইঞ্জিন</span><strong data-bn="প্রস্তুত" data-en="Ready">প্রস্তুত</strong></div>
+          </div>
+          <div class="trust-row" style="margin-top:1rem">
+            <div class="trust-item"><strong data-count="7">0</strong><span data-bn="মূল মডিউল" data-en="Core Modules">মূল মডিউল</span></div>
+        
+            <div class="trust-item"><strong data-count="24">0/7</strong><span data-bn="ডিজিটাল অ্যাক্সেস" data-en="Digital Access">ডিজিটাল অ্যাক্সেস</span></div>
+            <div class="trust-item"><strong data-count="100">0%</strong><span data-bn="পেমেন্ট রেডি" data-en="Payment Ready">পেমেন্ট রেডি</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ LEARNER ERP ════════════════════ -->
+<section id="learner">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <div class="section-tag" data-bn="লার্নার ERP সিস্টেম" data-en="Learner ERP System">লার্নার ERP সিস্টেম</div>
+      <h2 class="section-title" data-bn="সাতটি সমন্বিত সিস্টেম। <span class='accent'>এক ডিজিটাল প্রতিষ্ঠান।</span>" data-en="Seven Integrated Systems. <span class='accent'>One Digital Institution.</span>">সাতটি সমন্বিত সিস্টেম। <span class="accent">এক ডিজিটাল প্রতিষ্ঠান।</span></h2>
+      <p class="section-desc" style="margin:0 auto 2rem" data-bn="LEARNER কোনো বিচ্ছিন্ন টুলের সমষ্টি নয়। এটি শিক্ষা প্রতিষ্ঠানের পূর্ণাঙ্গ ডিজিটাল রূপান্তরের একক সমাধান।" data-en="LEARNER is not a collection of disconnected tools. It is a unified solution for complete institutional digital transformation.">LEARNER কোনো বিচ্ছিন্ন টুলের সমষ্টি নয়। এটি শিক্ষা প্রতিষ্ঠানের পূর্ণাঙ্গ ডিজিটাল রূপান্তরের একক সমাধান।</p>
+    </div>
+    <div class="learner-center-badge">ERP<span>LEARNER</span></div>
+    <div class="flower-grid reveal">
+      <div class="flower-card">
+        <div class="flower-icon">🏫</div>
+        <h4 data-bn="পূর্ণাঙ্গ Education ERP" data-en="Complete Education ERP">পূর্ণাঙ্গ Education ERP</h4>
+        <p data-bn="শিক্ষার্থী, শিক্ষক, স্টাফ, একাডেমিক, পরীক্ষা, অর্থ, প্রশাসন, অভিভাবক যোগাযোগ, রিপোর্ট ও ড্যাশবোর্ড।" data-en="Student, teacher, staff, academic, exam, finance, administration, parent communication, reports and dashboard.">শিক্ষার্থী, শিক্ষক, স্টাফ, একাডেমিক, পরীক্ষা, অর্থ, প্রশাসন, অভিভাবক যোগাযোগ, রিপোর্ট ও ড্যাশবোর্ড।</p>
+        <div class="tag-list"><span class="tag">শিক্ষার্থী</span><span class="tag">শিক্ষক</span><span class="tag">অর্থ</span><span class="tag">ড্যাশবোর্ড</span></div>
+      </div>
+      <div class="flower-card">
+        <div class="flower-icon">🌐</div>
+        <h4 data-bn="প্রফেশনাল ওয়েবসাইট" data-en="Professional Institution Website">প্রফেশনাল ওয়েবসাইট</h4>
+        <p data-bn="নোটিশ, সংবাদ, ইভেন্ট, শিক্ষক প্রোফাইল, গ্যালারি, ডাউনলোড, যোগাযোগ ফর্ম ও SEO-friendly কাঠামোসহ রেসপন্সিভ ওয়েবসাইট।" data-en="Responsive website with notices, news, events, teacher profiles, gallery, downloads, contact forms and SEO-friendly structure.">নোটিশ, সংবাদ, ইভেন্ট, শিক্ষক প্রোফাইল, গ্যালারি, ডাউনলোড, যোগাযোগ ফর্ম ও SEO-friendly কাঠামো।</p>
+        <div class="tag-list"><span class="tag">CMS</span><span class="tag">নোটিশ</span><span class="tag">গ্যালারি</span><span class="tag">SEO</span></div>
+      </div>
+      <div class="flower-card">
+        <div class="flower-icon">👆</div>
+        <h4 data-bn="স্মার্ট ডিজিটাল হাজিরা" data-en="Smart Digital Attendance">স্মার্ট ডিজিটাল হাজিরা</h4>
+        <p data-bn="Face recognition, fingerprint, RFID, AI CCTV, geo-fence mobile attendance, real-time monitoring, parent notification ও analytics।" data-en="Face recognition, fingerprint, RFID, AI CCTV, geo-fence mobile attendance, real-time monitoring, parent notification and analytics.">Face recognition, fingerprint, RFID, AI CCTV, geo-fence mobile attendance, real-time monitoring ও analytics।</p>
+        <div class="tag-list"><span class="tag">Face</span><span class="tag">RFID</span><span class="tag">AI CCTV</span><span class="tag">Geo-Fence</span></div>
+      </div>
+      <div class="flower-card">
+        <div class="flower-icon">💳</div>
+        <h4 data-bn="অনলাইন ফি সংগ্রহ" data-en="Online Fee Collection">অনলাইন ফি সংগ্রহ</h4>
+        <p data-bn="স্বয়ংক্রিয় যাচাইসহ নিরাপদ অনলাইন শিক্ষার্থী ফি সংগ্রহের জন্য সোনালী ব্যাংক পেমেন্ট গেটওয়ে ইন্টিগ্রেশন।" data-en="Official Sonali Bank Payment Gateway integration for secure online student fee collection with automatic verification.">স্বয়ংক্রিয় যাচাইসহ সোনালী ব্যাংক পেমেন্ট গেটওয়ে ইন্টিগ্রেশন।</p>
+        <div class="tag-list"><span class="tag">SPG</span><span class="tag">রসিদ</span><span class="tag">বকেয়া</span><span class="tag">রিপোর্ট</span></div>
+      </div>
+      <div class="flower-card">
+        <div class="flower-icon">📊</div>
+        <h4 data-bn="পূর্ণাঙ্গ ফলাফল ব্যবস্থাপনা" data-en="Complete Result Management">পূর্ণাঙ্গ ফলাফল ব্যবস্থাপনা</h4>
+        <p data-bn="নম্বর এন্ট্রি, GPA/CGPA, ট্যাবুলেশন, মার্কশিট, ট্রান্সক্রিপ্ট, বিশ্লেষণ, অনলাইন প্রকাশ ও প্রিন্ট রিপোর্ট।" data-en="Marks entry, GPA/CGPA, tabulation, marksheet, transcript, analysis, online publishing and printable reports.">নম্বর এন্ট্রি, GPA/CGPA, ট্যাবুলেশন, মার্কশিট, ট্রান্সক্রিপ্ট, অনলাইন প্রকাশ ও প্রিন্ট রিপোর্ট।</p>
+        <div class="tag-list"><span class="tag">GPA</span><span class="tag">ট্রান্সক্রিপ্ট</span><span class="tag">Analytics</span><span class="tag">প্রিন্ট</span></div>
+      </div>
+      <div class="flower-card">
+        <div class="flower-icon">💬</div>
+        <h4 data-bn="সমন্বিত SMS সিস্টেম" data-en="Integrated SMS System">সমন্বিত SMS সিস্টেম</h4>
+        <p data-bn="ভর্তি, উপস্থিতি, ফি, পরীক্ষা, ফলাফল, নোটিশ, জরুরি সতর্কতা, অভিভাবক যোগাযোগ ও OTP verification।" data-en="Admission, attendance, fee, exam, result, notice, emergency alert, parent communication and OTP verification.">ভর্তি, উপস্থিতি, ফি, পরীক্ষা, ফলাফল, নোটিশ, জরুরি সতর্কতা, অভিভাবক যোগাযোগ ও OTP।</p>
+        <div class="tag-list"><span class="tag">OTP</span><span class="tag">Alerts</span><span class="tag">অভিভাবক</span><span class="tag">নোটিশ</span></div>
+      </div>
+      <div class="flower-card">
+        <div class="flower-icon">📝</div>
+        <h4 data-bn="পূর্ণাঙ্গ ভর্তি ব্যবস্থাপনা" data-en="Complete Admission Management">পূর্ণাঙ্গ ভর্তি ব্যবস্থাপনা</h4>
+        <p data-bn="অনলাইন ভর্তি, ভর্তি পরীক্ষা, মেরিট লিস্ট, ওয়েটিং লিস্ট, অনলাইন পেমেন্ট, ডকুমেন্ট যাচাই, রেজিস্ট্রেশন ও অটো শিক্ষার্থী আইডি।" data-en="Online admission, admission test, merit list, waiting list, online payment, document verification, registration and auto student ID.">অনলাইন ভর্তি, মেরিট লিস্ট, ওয়েটিং লিস্ট, অনলাইন পেমেন্ট, ডকুমেন্ট যাচাই ও অটো শিক্ষার্থী আইডি।</p>
+        <div class="tag-list"><span class="tag">Online Form</span><span class="tag">Merit</span><span class="tag">Payment</span><span class="tag">Student ID</span></div>
+      </div>
+    </div>
+
+    <!-- Core Modules -->
+    <div class="reveal" style="margin-top:3rem">
+      <h3 style="font-family:var(--heading-font);font-size:1.6rem;margin-bottom:1.25rem;letter-spacing:1px" data-bn="মূল মডিউলসমূহ" data-en="Core Modules">মূল মডিউলসমূহ</h3>
+      <div class="modules-grid">
+        <div class="mod-card"><div class="mod-icon">👨‍🎓</div><h4>Student Management</h4><p data-bn="ডেটাবেজ, আইডি কার্ড, একাডেমিক তথ্য" data-en="Database, ID card, academic info">ডেটাবেজ, আইডি কার্ড, একাডেমিক তথ্য</p></div>
+        <div class="mod-card"><div class="mod-icon">👩‍🏫</div><h4>Teacher / Staff</h4><p data-bn="প্রোফাইল, লিভ, পেরফরমেন্স ট্র্যাকিং" data-en="Profile, leave, performance tracking">প্রোফাইল, লিভ, পেরফরমেন্স ট্র্যাকিং</p></div>
+        <div class="mod-card"><div class="mod-icon">💰</div><h4>Accounting</h4><p data-bn="রিসিপ্ট, ব্যাংক রিকনসিলিয়েশন, রিপোর্ট" data-en="Receipt, bank reconciliation, reports">রিসিপ্ট, ব্যাংক রিকনসিলিয়েশন, রিপোর্ট</p></div>
+        <div class="mod-card"><div class="mod-icon">📦</div><h4>Inventory</h4><p data-bn="ফিজিক্যাল অ্যাসেট ট্র্যাকিং ও ম্যানেজমেন্ট" data-en="Physical asset tracking & management">ফিজিক্যাল অ্যাসেট ট্র্যাকিং ও ম্যানেজমেন্ট</p></div>
+        <div class="mod-card"><div class="mod-icon">📝</div><h4>Exam & Result</h4><p data-bn="রুটিন, অ্যাডমিট কার্ড, ট্যাবুলেশন শিট" data-en="Routine, admit card, tabulation sheet">রুটিন, অ্যাডমিট কার্ড, ট্যাবুলেশন শিট</p></div>
+        <div class="mod-card"><div class="mod-icon">💬</div><h4>SMS & Email</h4><p data-bn="তাৎক্ষণিক নোটিফিকেশন অভিভাবকদের কাছে" data-en="Instant notifications to parents">তাৎক্ষণিক নোটিফিকেশন অভিভাবকদের কাছে</p></div>
+      </div>
+    </div>
+
+    <!-- Transformation band -->
+    <div class="transform-band reveal">
+      <div class="transform-inner">
+        <div>
+          <h2 style="color:#fff;font-size:clamp(1.6rem,4vw,2.5rem);font-weight:900;line-height:1.1;margin-bottom:0.75rem" data-bn="ম্যানুয়াল থেকে রিয়েল-টাইম ডিজিটাল প্রতিষ্ঠান।" data-en="From Manual to Real-Time Digital Institution.">ম্যানুয়াল থেকে <span style="color:var(--teal)">রিয়েল-টাইম ডিজিটাল প্রতিষ্ঠান।</span></h2>
+          <p style="color:rgba(255,255,255,0.7);font-size:0.9rem;line-height:1.8" data-bn="প্রতিটি শিক্ষার্থী, শিক্ষক, অভিভাবক, হিসাব কর্মকর্তা, প্রশাসক ও সিদ্ধান্তগ্রহণকারী এক সংযুক্ত ডাটা ফ্লোতে কাজ করে।" data-en="Every student, teacher, parent, accountant, administrator and decision-maker works through one connected data flow.">প্রতিটি শিক্ষার্থী, শিক্ষক, অভিভাবক, হিসাব কর্মকর্তা, প্রশাসক ও সিদ্ধান্তগ্রহণকারী এক সংযুক্ত ডাটা ফ্লোতে কাজ করে।</p>
+        </div>
+        <div class="flow-steps">
+          <div class="flow-step-item"><b>১</b><span data-bn="ভর্তি থেকে শিক্ষার্থী আইডি" data-en="Admission to Student ID">ভর্তি থেকে শিক্ষার্থী আইডি</span></div>
+          <div class="flow-step-item"><b>২</b><span data-bn="উপস্থিতি থেকে অভিভাবক SMS" data-en="Attendance to Parent SMS">উপস্থিতি থেকে অভিভাবক SMS</span></div>
+          <div class="flow-step-item"><b>৩</b><span data-bn="ফি পেমেন্ট থেকে অটো রসিদ" data-en="Fee Payment to Auto Receipt">ফি পেমেন্ট থেকে অটো রসিদ</span></div>
+          <div class="flow-step-item"><b>৪</b><span data-bn="পরীক্ষার নম্বর থেকে অনলাইন ফলাফল" data-en="Exam Marks to Online Result">পরীক্ষার নম্বর থেকে অনলাইন ফলাফল</span></div>
+          <div class="flow-step-item"><b>৫</b><span data-bn="রিপোর্ট থেকে নির্বাহী ড্যাশবোর্ড" data-en="Reports to Executive Dashboard">রিপোর্ট থেকে নির্বাহী ড্যাশবোর্ড</span></div>
+          <div class="flow-step-item"><b>৬</b><span data-bn="ওয়েবসাইট থেকে পাবলিক কমিউনিকেশন" data-en="Website to Public Communication">ওয়েবসাইট থেকে পাবলিক কমিউনিকেশন</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ ATTENDANCE ══════════════════════ -->
+<section id="attendance">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag" data-bn="স্মার্ট হাজিরা" data-en="Smart Attendance">স্মার্ট হাজিরা</div>
+      <h2 class="section-title"><span class="accent">ডিজিটাল</span><br><span data-bn="হাজিরা সিস্টেম" data-en="Attendance System">হাজিরা সিস্টেম</span></h2>
+      <p class="section-desc" data-bn="এক আঙিনায় দেশের সকল প্রতিষ্ঠান। ফেস রিকগনিশন ও ফিঙ্গারপ্রিন্ট প্রযুক্তি ব্যবহার করে তাৎক্ষণিক SMS, ইমেইল ও নোটিফিকেশন। শুধু মেশিন নয় — পূর্ণাঙ্গ উপস্থিতি ইকোসিস্টেম।" data-en="All institutions nationwide in one platform. Instant SMS, email & notifications using face recognition and fingerprint technology. Not just a machine — a complete attendance ecosystem.">এক আঙিনায় দেশের সকল প্রতিষ্ঠান। ফেস রিকগনিশন ও ফিঙ্গারপ্রিন্ট প্রযুক্তি — শুধু মেশিন নয়, পূর্ণাঙ্গ উপস্থিতি ইকোসিস্টেম।</p>
+    </div>
+    <div class="compare-grid reveal">
+      <div class="compare-col">
+        <div class="compare-header bad">❌ ম্যানুয়াল পদ্ধতির অসুবিধা</div>
+        <div class="compare-body">
+          <div class="compare-item"><span class="ci-icon">➡</span><span data-bn="ক্লাশের সময় নষ্ট হয়" data-en="Class time wasted">ক্লাশের সময় নষ্ট হয়</span></div>
+          <div class="compare-item"><span class="ci-icon">➡</span><span data-bn="রিপোর্ট তৈরিতে অনেক সময় লাগে" data-en="Reports take a long time">রিপোর্ট তৈরিতে অনেক সময় লাগে</span></div>
+          <div class="compare-item"><span class="ci-icon">➡</span><span data-bn="অভিভাবক জানতে পারেন না সন্তান কখন পৌঁছেছে" data-en="Parents don't know when child arrives">অভিভাবক জানতে পারেন না সন্তান কখন পৌঁছেছে</span></div>
+          <div class="compare-item"><span class="ci-icon">➡</span><span data-bn="অনুপস্থিত শিক্ষার্থী আলাদাভাবে চিহ্নিত করা কঠিন" data-en="Hard to identify absent students">অনুপস্থিত শিক্ষার্থী চিহ্নিত করা কঠিন</span></div>
+          <div class="compare-item"><span class="ci-icon">➡</span><span data-bn="শিক্ষকদের হাজিরার রিয়েল-টাইম ডেটা নেই" data-en="No real-time teacher attendance data">শিক্ষকদের হাজিরার রিয়েল-টাইম ডেটা নেই</span></div>
+        </div>
+      </div>
+      <div class="compare-col">
+        <div class="compare-header good">✅ Learner হাজিরার সুবিধা</div>
+        <div class="compare-body">
+          <div class="compare-item"><span class="ci-icon">✔</span><span data-bn="ক্লাশের সময় বেঁচে যায়" data-en="Class time is saved">ক্লাশের সময় বেঁচে যায়</span></div>
+          <div class="compare-item"><span class="ci-icon">✔</span><span data-bn="সকল রিপোর্ট নিমেষেই তৈরি হয়" data-en="All reports generated instantly">সকল রিপোর্ট নিমেষেই তৈরি হয়</span></div>
+          <div class="compare-item"><span class="ci-icon">✔</span><span data-bn="SMS/নোটিফিকেশনে অভিভাবক তাৎক্ষণিক জানতে পারেন" data-en="Parents notified instantly via SMS">SMS/নোটিফিকেশনে অভিভাবক তাৎক্ষণিক জানতে পারেন</span></div>
+          <div class="compare-item"><span class="ci-icon">✔</span><span data-bn="অনুপস্থিতির হার কমে, রেজাল্ট ভালো হয়" data-en="Absence rate drops, results improve">অনুপস্থিতির হার কমে, রেজাল্ট ভালো হয়</span></div>
+          <div class="compare-item"><span class="ci-icon">✔</span><span data-bn="শিক্ষক ও স্টাফের হাজিরার লাইভ রিপোর্ট" data-en="Live reports for teachers & staff">শিক্ষক ও স্টাফের হাজিরার লাইভ রিপোর্ট</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hazira-flow reveal">
+      <div class="flow-node"><div class="flow-node-icon">🖐</div><h5 data-bn="ফিঙ্গারপ্রিন্ট / ফেস" data-en="Fingerprint / Face">ফিঙ্গারপ্রিন্ট / ফেস</h5><p data-bn="ডিভাইসে স্পর্শ বা মুখ দেখান" data-en="Touch device or show face">ডিভাইসে স্পর্শ বা মুখ দেখান</p></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node"><div class="flow-node-icon">☁️</div><h5 data-bn="ক্লাউড সার্ভার" data-en="Cloud Server">ক্লাউড সার্ভার</h5><p data-bn="LAN/WAN বা wireless ডেটা পাঠায়" data-en="Sends data via LAN/WAN">LAN/WAN বা wireless</p></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node"><div class="flow-node-icon">📱</div><h5 data-bn="SMS/নোটিফিকেশন" data-en="SMS/Notification">SMS/নোটিফিকেশন</h5><p data-bn="অভিভাবক তাৎক্ষণিক জানতে পারেন" data-en="Parents instantly notified">অভিভাবক তাৎক্ষণিক জানেন</p></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node"><div class="flow-node-icon">📊</div><h5 data-bn="রিপোর্ট ড্যাশবোর্ড" data-en="Report Dashboard">রিপোর্ট ড্যাশবোর্ড</h5><p data-bn="যেকোনো সময় রিপোর্ট দেখুন" data-en="View reports anytime">যেকোনো সময় রিপোর্ট</p></div>
+    </div>
+
+    <!-- Device Animation -->
+    <div class="hazira-scene reveal">
+      <div class="hazira-device">
+        <div class="hd-camera-bar"><div class="hd-cam"></div><div class="hd-cam"></div></div>
+        <div class="hd-screen">
+          <div class="hd-scan-ring"></div>
+          <div class="hd-face-icon">👤</div>
+          <div class="hd-time">08:43 AM</div>
+          <div class="hd-name">Hasan Mahmud</div>
+          <div class="hd-status">✓ উপস্থিত</div>
+        </div>
+        <div class="hd-fp-area">〈⌇〉</div>
+        <div class="hd-brand">SMART HAZIRA</div>
+      </div>
+      <div class="hazira-pulse-line">
+        <div class="hpl-dot d1"></div>
+        <div class="hpl-dot d2"></div>
+        <div class="hpl-dot d3"></div>
+      </div>
+      <div class="hazira-phone">
+        <div class="hp-notch"></div>
+        <div class="hp-screen">
+          <div class="hp-status-bar">Grameenphone ▪ 08:43</div>
+          <div class="hp-notif n1">
+            <div class="hp-notif-icon">🔔</div>
+            <div>
+              <div class="hp-notif-title">Smart Hazira</div>
+              <div class="hp-notif-body">হাসান মাহমুদ ০৮:৪৩ AM-এ উপস্থিত</div>
+            </div>
+            <div class="hp-notif-time">এখনই</div>
+          </div>
+          <div class="hp-notif n2">
+            <div class="hp-notif-icon">💬</div>
+            <div>
+              <div class="hp-notif-title">SMS</div>
+              <div class="hp-notif-body">Dear Guardian, your ward checked in at 08:43 AM</div>
+            </div>
+            <div class="hp-notif-time">এখনই</div>
+          </div>
+        </div>
+        <div class="hp-home-bar"></div>
+      </div>
+    </div>
+
+    <!-- Attendance report -->
+    <div class="att-report reveal">
+      <div class="att-report-header">
+        <span class="att-report-title">📋 Teacher &amp; Staff Attendance Report</span>
+        <div class="att-badges">
+          <span class="att-badge green">Present: 96</span>
+          <span class="att-badge red">Absent: 31</span>
+        </div>
+      </div>
+      <div class="att-table">
+        <div class="att-row thead"><span>ID</span><span>নাম</span><span>পদবি</span><span>In Time</span><span>Status</span></div>
+        <div class="att-row"><span>3522</span><span>Md. Shabibor Rahman</span><span>Asst. Prof</span><span class="green">9:10 am</span><span class="badge-p">Present</span></div>
+        <div class="att-row"><span>3524</span><span>Md. Amirul Islam</span><span>Asst. Prof</span><span class="green">8:48 am</span><span class="badge-p">Present</span></div>
+        <div class="att-row"><span>3528</span><span>Md. Shahidul Islam</span><span>Asst. Prof</span><span class="orange">—</span><span class="badge-l">Leave</span></div>
+        <div class="att-row"><span>32023136</span><span>MD. Abdus Salam</span><span>Vice Principal</span><span class="red">—</span><span class="badge-a">Absent</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ FEES ══════════════════════════ -->
+<section id="fees">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag" data-bn="অনলাইন ফিস কালেকশন" data-en="Online Fee Collection">অনলাইন ফিস কালেকশন</div>
+      <h2 class="section-title"><span class="accent">স্বচ্ছ</span><br><span data-bn="ফিস ব্যবস্থাপনা" data-en="Fee Management">ফিস ব্যবস্থাপনা</span></h2>
+    </div>
+    <div class="fees-highlight reveal">
+      <strong data-bn="বাংলাদেশে একমাত্র আমরাই" data-en="We are the only ones in Bangladesh">বাংলাদেশে একমাত্র আমরাই</strong>
+      <span data-bn=" ১০০% 'স্বচ্ছতা ও জবাবদিহিসংক্রান্ত নীতিমালা-২০২৩' অনুযায়ী প্রতিষ্ঠানের ফিস কালেকশন, আয় ব্যবস্থাপনা সিস্টেম ইন্টিগ্রেট করেছি।" data-en=" have integrated the institution's fee collection and revenue management system in full compliance with the 'Transparency and Accountability Policy-2023'."> ১০০% 'স্বচ্ছতা ও জবাবদিহিসংক্রান্ত নীতিমালা-২০২৩' অনুযায়ী প্রতিষ্ঠানের ফিস কালেকশন ও আয় ব্যবস্থাপনা সিস্টেম ইন্টিগ্রেট করেছি।</span>
+    </div>
+
+    <!-- Sonali Bank Card -->
+    <div class="bank-card reveal">
+      <small data-bn="অফিসিয়াল ইন্টিগ্রেশন পার্টনার" data-en="Official Integration Partner">Official Integration Partner</small>
+      <h3 data-bn="নিরাপদ অনলাইন শিক্ষার্থী ফি সংগ্রহের জন্য সোনালী ব্যাংক পেমেন্ট গেটওয়ে।" data-en="Sonali Bank Payment Gateway for secure online student fee collection.">Sonali Bank Payment Gateway for secure online student fee collection.</h3>
+      <p data-bn="তাৎক্ষণিক পেমেন্ট, স্বয়ংক্রিয় যাচাই, ডিজিটাল রসিদ, পেমেন্ট হিস্ট্রি, বকেয়া ব্যবস্থাপনা ও আর্থিক রিপোর্ট।" data-en="Instant payment, automatic verification, digital receipt, payment history, due management and financial reports.">তাৎক্ষণিক পেমেন্ট, স্বয়ংক্রিয় যাচাই, ডিজিটাল রসিদ, পেমেন্ট হিস্ট্রি, বকেয়া ব্যবস্থাপনা ও আর্থিক রিপোর্ট।</p>
+      <div class="payment-chips">
+        <div class="pay-chip">Instant Payment</div>
+        <div class="pay-chip">Auto Verification</div>
+        <div class="pay-chip">Digital Receipt</div>
+        <div class="pay-chip">Due Management</div>
+        <div class="pay-chip">Payment History</div>
+        <div class="pay-chip">Financial Reports</div>
+        <div class="pay-chip">Govt. Security</div>
+        <div class="pay-chip">Online Fee</div>
+      </div>
+    </div>
+
+    <div class="compare-grid reveal">
+      <div class="compare-col">
+        <div class="compare-header bad">❌ ম্যানুয়াল ফিস কালেকশনের অসুবিধা</div>
+        <div class="compare-body">
+          <div class="compare-item"><span class="ci-icon">➡</span><span data-bn="লাইনে দাঁড়িয়ে ফিস দিতে হয়" data-en="Students must queue to pay">লাইনে দাঁড়িয়ে ফিস দিতে হয়</span></div>
+          <div class="compare-item"><span class="ci-icon">➡</span><span data-bn="ক্যাশ টাকায় ছেঁড়া, জাল নোটের ঝামেলা" data-en="Torn/counterfeit notes cause problems">ক্যাশ টাকায় ছেঁড়া, জাল নোটের ঝামেলা</span></div>
+          <div class="compare-item"><span class="ci-icon">➡</span><span data-bn="কোন ফান্ডে কত টাকা কালেকশন হচ্ছে জানা যায় না" data-en="No visibility into fund-wise collection">কোন ফান্ডে কত টাকা কালেকশন হচ্ছে জানা যায় না</span></div>
+          <div class="compare-item"><span class="ci-icon">➡</span><span data-bn="সারা মাসের হিসাব তৈরিতে অনেক সময় লাগে" data-en="Monthly accounts take long">সারা মাসের হিসাব তৈরিতে অনেক সময় লাগে</span></div>
+          <div class="compare-item"><span class="ci-icon">➡</span><span data-bn="ব্যাংকের হিসাবের সাথে মেলানো কঠিন" data-en="Hard to reconcile with bank records">ব্যাংকের হিসাবের সাথে মেলানো কঠিন</span></div>
+        </div>
+      </div>
+      <div class="compare-col">
+        <div class="compare-header good">✅ Learner ফিস কালেকশনের সুবিধা</div>
+        <div class="compare-body">
+          <div class="compare-item"><span class="ci-icon">✔</span><span data-bn="ঘরে বসেই পেমেন্ট করা যায়" data-en="Payment from home">ঘরে বসেই পেমেন্ট করা যায়</span></div>
+          <div class="compare-item"><span class="ci-icon">✔</span><span data-bn="অনলাইন পেমেন্টের ফলে এসবের কোন ঝামেলাই নেই" data-en="Online payment eliminates these issues">অনলাইন পেমেন্টে এসব ঝামেলা নেই</span></div>
+          <div class="compare-item"><span class="ci-icon">✔</span><span data-bn="ফিস পেমেন্টের সাথে সাথে অটো ফান্ড ডিস্ট্রিবিউশন" data-en="Auto fund distribution upon payment">ফিস পেমেন্টের সাথে সাথে অটো ফান্ড ডিস্ট্রিবিউশন</span></div>
+          <div class="compare-item"><span class="ci-icon">✔</span><span data-bn="মুহূর্তের মধ্যে যেকোনো সময়ের হিসাব রেডি" data-en="Instant accounts available anytime">মুহূর্তের মধ্যে যেকোনো সময়ের হিসাব রেডি</span></div>
+          <div class="compare-item"><span class="ci-icon">✔</span><span data-bn="কালেকশন এবং ব্যাংকিং থাকে নির্ভুল এবং স্বচ্ছ" data-en="Collection and banking are accurate and transparent">কালেকশন ও ব্যাংকিং নির্ভুল এবং স্বচ্ছ</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fees-grid reveal">
+      <div class="fees-card"><div class="fees-card-icon">📱</div><h4>বিকাশ</h4><p>মোবাইল ব্যাংকিং পেমেন্ট</p></div>
+      <div class="fees-card"><div class="fees-card-icon">💵</div><h4>নগদ</h4><p>ডাক বিভাগের ডিজিটাল লেনদেন</p></div>
+      <div class="fees-card"><div class="fees-card-icon">🚀</div><h4>রকেট</h4><p>DBBL মোবাইল ব্যাংকিং</p></div>
+      <div class="fees-card"><div class="fees-card-icon">⭐</div><h4>আমার-পে</h4><p>aamarPay গেটওয়ে</p></div>
+      <div class="fees-card"><div class="fees-card-icon">🏦</div><h4>সোনালী ব্যাংক</h4><p>সরকারি ব্যাংক চ্যানেল</p></div>
+      <div class="fees-card"><div class="fees-card-icon">💳</div><h4>সকল ব্যাংক</h4><p>যেকোনো ব্যাংক চ্যানেল</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ RESULT ═══════════════════════ -->
+<section id="result">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag" data-bn="রেজাল্ট ম্যানেজমেন্ট" data-en="Result Management">রেজাল্ট ম্যানেজমেন্ট</div>
+      <h2 class="section-title"><span class="accent">স্মার্ট</span><br><span data-bn="রেজাল্ট সিস্টেম" data-en="Result System">রেজাল্ট সিস্টেম</span></h2>
+      <p class="section-desc" data-bn="Learner এর মাধ্যমে কয়েক হাজার শিক্ষার্থীর ট্যাবুলেশন শিট ও মার্কশিট এক নিমেষেই তৈরি হয়ে যায়। ১ দিনেই রেজাল্ট তৈরি করা যায়।" data-en="Through Learner, tabulation sheets and mark sheets for thousands of students are generated in an instant. Results can be prepared in just 1 day.">Learner এর মাধ্যমে কয়েক হাজার শিক্ষার্থীর ট্যাবুলেশন শিট ও মার্কশিট এক নিমেষেই তৈরি হয়ে যায়।</p>
+    </div>
+    <div class="result-grid reveal">
+      <div class="result-features">
+        <div class="result-feature"><div class="icon">📋</div><div><h5 data-bn="অটোমেটিক অ্যাডমিট কার্ড" data-en="Automatic Admit Card">অটোমেটিক অ্যাডমিট কার্ড</h5><p data-bn="কোন কষ্ট না করেই তৈরি হয়ে যায়" data-en="Generated without any effort">কোন কষ্ট না করেই তৈরি হয়ে যায়</p></div></div>
+        <div class="result-feature"><div class="icon">📊</div><div><h5 data-bn="ট্যাবুলেশন শিট" data-en="Tabulation Sheet">ট্যাবুলেশন শিট</h5><p data-bn="হাজার শিক্ষার্থীর শিট মুহূর্তে তৈরি" data-en="Thousands of sheets generated instantly">হাজার শিক্ষার্থীর শিট মুহূর্তে তৈরি</p></div></div>
+        <div class="result-feature"><div class="icon">🔄</div><div><h5 data-bn="অটো আপডেট" data-en="Auto Update">অটো আপডেট</h5><p data-bn="একজায়গায় আপডেট করলে সবজায়গায় অটো" data-en="Update one place, auto-updates everywhere">একজায়গায় আপডেট করলে সবজায়গায় অটো</p></div></div>
+        <div class="result-feature"><div class="icon">📱</div><div><h5 data-bn="ডিজিটাল মার্কশিট" data-en="Digital Mark Sheet">ডিজিটাল মার্কশিট</h5><p data-bn="SMS, ওয়েবসাইট ও অ্যাপের মাধ্যমে রেজাল্ট" data-en="Results via SMS, website and app">SMS, ওয়েবসাইট ও অ্যাপের মাধ্যমে রেজাল্ট</p></div></div>
+        <div class="result-feature"><div class="icon">🏆</div><div><h5 data-bn="মেরিট পজিশন" data-en="Merit Position">মেরিট পজিশন</h5><p data-bn="ক্লাশ-সেকশন অনুযায়ী পাশ-ফেইল, মেরিট পজিশন" data-en="Pass-fail, merit position by class-section">ক্লাশ-সেকশন অনুযায়ী পাশ-ফেইল, মেরিট পজিশন</p></div></div>
+        <div class="result-feature"><div class="icon">🎓</div><div><h5 data-bn="শ্রেণী পরীক্ষা ব্যবস্থাপনা" data-en="Class Test Management">শ্রেণী পরীক্ষা ব্যবস্থাপনা</h5><p data-bn="ক্লাশ টেস্ট, নোটিশ ও একাডেমিক ক্যালেন্ডার" data-en="Class tests, notices & academic calendar">ক্লাশ টেস্ট, নোটিশ ও একাডেমিক ক্যালেন্ডার</p></div></div>
+      </div>
+      <div>
+        <div class="result-media-grid">
+          <div class="result-media-card">
+            <img src="assest/marksheet_demo.png" alt="Academic Transcript Demo" loading="lazy">
+            <div class="result-media-info">
+              <h6>Academic Transcript</h6>
+              <p>মার্কশিট ও ট্রান্সক্রিপ্টের সুন্দর প্রিভিউ দেখানো হচ্ছে।</p>
+            </div>
+          </div>
+          <div class="result-media-card">
+            <img src="assest/seatcard_demo.png" alt="Seat Card Demo" loading="lazy">
+            <div class="result-media-info">
+              <h6>Seat Card</h6>
+              <p>সিট কার্ডের লেআউটটি রেসপন্সিভ এবং স্মুথলি প্রদর্শিত হবে।</p>
+            </div>
+          </div>
+          <div class="result-media-card">
+            <img src="assest/admit_card.png" alt="Admit Card Demo" loading="lazy">
+            <div class="result-media-info">
+              <h6>Admit Card</h6>
+              <p>অটোমেটিক অ্যাডমিট কার্ডের নান্দনিক প্রিভিউ।</p>
+            </div>
+          </div>
+          <div class="result-media-card">
+            <img src="assest/stu_idcard.png" alt="Student ID Card Demo" loading="lazy">
+            <div class="result-media-info">
+              <h6>Student ID Card</h6>
+              <p>শিক্ষার্থী ও টিচার আইডি কার্ডের রেডি-টু-ইউজ ডিজাইন।</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ WEBSITE TEMPLATES ════════════════ -->
+<section id="website">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag" data-bn="ডাইনামিক ওয়েবসাইট" data-en="Dynamic Website">ডাইনামিক ওয়েবসাইট</div>
+      <h2 class="section-title"><span class="accent">মাল্টি</span><br><span data-bn="টেমপ্লেট সিস্টেম" data-en="Template System">টেমপ্লেট সিস্টেম</span></h2>
+      <p class="section-desc" data-bn="এই প্রথম মাল্টি টেমপ্লেট ডাইনামিক ওয়েবসাইট যা শতভাগ সরকারি নির্দেশনা মোতাবেক ডিজাইন করা। ইউজার মাত্র ১ ক্লিকে পছন্দমতো ওয়েবসাইট টেমপ্লেট পরিবর্তন করতে পারবে।" data-en="The first multi-template dynamic website fully designed according to government guidelines. Users can change the website template with just 1 click.">এই প্রথম মাল্টি টেমপ্লেট ডাইনামিক ওয়েবসাইট — ১ ক্লিকে টেমপ্লেট পরিবর্তন। শতভাগ সরকারি নির্দেশনা মোতাবেক।</p>
+    </div>
+    <div class="template-grid reveal">
+      <div class="template-card">
+        <div class="template-img" style="background:linear-gradient(135deg,#1a3a7a,#0d1f4a)">SCHOOL<div class="tpl-label">Template 01</div></div>
+        <div class="template-info"><h4>স্কুল টেমপ্লেট</h4><p>প্রাথমিক ও মাধ্যমিক বিদ্যালয়ের জন্য</p></div>
+      </div>
+      <div class="template-card">
+        <div class="template-img" style="background:linear-gradient(135deg,#1a5c3a,#0d3a22)">COLLEGE<div class="tpl-label">Template 02</div></div>
+        <div class="template-info"><h4>কলেজ টেমপ্লেট</h4><p>কলেজ ও বিশ্ববিদ্যালয়ের জন্য</p></div>
+      </div>
+      <div class="template-card">
+        <div class="template-img" style="background:linear-gradient(135deg,#5c1a1a,#3a0d0d)">MADRASA<div class="tpl-label">Template 03</div></div>
+        <div class="template-info"><h4>মাদ্রাসা টেমপ্লেট</h4><p>কামিল মাদ্রাসা ও দ্বীনি প্রতিষ্ঠানের জন্য</p></div>
+      </div>
+    </div>
+
+    <!-- Live Template Switcher -->
+    <div class="reveal" style="margin-top:2.5rem">
+      <div class="tsd-header">
+        <span style="font-size:0.78rem;color:var(--muted)">লাইভ প্রিভিউ — ১ ক্লিকে টেমপ্লেট পরিবর্তন করুন</span>
+        <div class="tsd-btns">
+          <button class="tsd-btn active" onclick="switchTpl(this,'school')">স্কুল</button>
+          <button class="tsd-btn" onclick="switchTpl(this,'college')">কলেজ</button>
+          <button class="tsd-btn" onclick="switchTpl(this,'madrasa')">মাদ্রাসা</button>
+        </div>
+      </div>
+      <div class="tsd-preview">
+        <div class="tsd-nav" id="tplNav" style="background:#1a3a7a">
+          <span class="tsd-nav-logo" id="tplLogo">🏫 স্কুল পোর্টাল</span>
+          <div class="tsd-nav-links"><span>হোম</span><span>পরিচিতি</span><span>ভর্তি</span><span>নোটিশ</span></div>
+        </div>
+        <div class="tsd-body">
+          <div class="tsd-hero">
+            <div class="tsd-school-name" id="tplName">Model Government High School</div>
+            <div class="tsd-school-sub" id="tplSub">Dhaka, Bangladesh</div>
+            <div class="tsd-hero-btns">
+              <button class="tsd-hero-btn" id="tplBtn1" style="background:var(--red)">অনলাইন ভর্তি</button>
+              <button class="tsd-hero-btn outline">রেজাল্ট দেখুন</button>
+            </div>
+          </div>
+          <div class="tsd-stats-row">
+            <div class="tsd-stat"><div class="tsd-stat-n" id="tplS1">2,500+</div><div class="tsd-stat-l">শিক্ষার্থী</div></div>
+            <div class="tsd-stat"><div class="tsd-stat-n">85+</div><div class="tsd-stat-l">শিক্ষক</div></div>
+            <div class="tsd-stat"><div class="tsd-stat-n">98%</div><div class="tsd-stat-l">পাশের হার</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Static vs Dynamic table -->
+    <div style="margin-top:2.5rem" class="reveal">
+      <h3 style="font-family:var(--heading-font);font-size:1.5rem;margin-bottom:1rem;letter-spacing:1px">স্ট্যাটিক বনাম ডাইনামিক ওয়েবসাইট</h3>
+      <table class="vs-table">
+        <thead><tr><th>বিষয়</th><th>স্ট্যাটিক ওয়েবসাইট</th><th>ডাইনামিক ওয়েবসাইট</th></tr></thead>
+        <tbody>
+          <tr><td>প্রযুক্তি</td><td>শুধু HTML ও CSS</td><td>PHP/ASP.Net, MySQL ডেটাবেজ</td></tr>
+          <tr><td>ডেটাবেজ</td><td>নেই</td><td>আছে — উভয়মুখী যোগাযোগ</td></tr>
+          <tr><td>খরচ</td><td>তৈরি করা সহজ, খরচ কম</td><td>তৈরি করা কঠিন, খরচ বেশি</td></tr>
+          <tr><td>উদাহরণ</td><td>পোর্টফোলিও সাইট</td><td>প্রথম আলো, ফেসবুক ইত্যাদি</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ IMPLEMENTATION ══════════════════ -->
+<section id="implementation">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag" data-bn="বাস্তবায়ন প্রক্রিয়া" data-en="Implementation Process">বাস্তবায়ন প্রক্রিয়া</div>
+      <h2 class="section-title" data-bn="বাস্তব প্রতিষ্ঠানের জন্য <span class='accent'>পরিকল্পিত রোলআউট।</span>" data-en="A Controlled Rollout Designed for <span class='accent'>Real Institutions.</span>">বাস্তব প্রতিষ্ঠানের জন্য <span class="accent">পরিকল্পিত রোলআউট।</span></h2>
+    </div>
+    <div class="timeline reveal">
+      <div class="timeline-step">
+        <div class="step-num">০১</div>
+        <div class="step-card"><h3 data-bn="চাহিদা বিশ্লেষণ" data-en="Requirement Study">চাহিদা বিশ্লেষণ</h3><p data-bn="প্রতিষ্ঠানের ধরন, বিভাগ, ব্যবহারকারী, ডাটা, পেমেন্ট ফ্লো, ওয়েবসাইট ও রিপোর্টিং কাঠামো বিশ্লেষণ।" data-en="Analyze institution type, departments, users, data, payment flow, website needs and reporting structure.">প্রতিষ্ঠানের ধরন, বিভাগ, ব্যবহারকারী, ডাটা, পেমেন্ট ফ্লো ও রিপোর্টিং কাঠামো বিশ্লেষণ।</p></div>
+      </div>
+      <div class="timeline-step">
+        <div class="step-num">০২</div>
+        <div class="step-card"><h3 data-bn="কনফিগারেশন" data-en="Configuration">কনফিগারেশন</h3><p data-bn="ERP মডিউল, ওয়েবসাইট CMS, attendance devices, payment gateway, SMS, roles ও academic settings সেটআপ।" data-en="Set up ERP modules, website CMS, attendance devices, payment gateway, SMS, roles and academic settings.">ERP মডিউল, ওয়েবসাইট CMS, attendance devices, payment gateway, SMS ও academic settings সেটআপ।</p></div>
+      </div>
+      <div class="timeline-step">
+        <div class="step-num">০৩</div>
+        <div class="step-card"><h3 data-bn="ডাটা মাইগ্রেশন" data-en="Data Migration">ডাটা মাইগ্রেশন</h3><p data-bn="শিক্ষার্থী, শিক্ষক, স্টাফ, ফি, একাডেমিক ও ভর্তি রেকর্ড ইমপোর্টের জন্য প্রস্তুত।" data-en="Prepare existing student, teacher, staff, fee, academic and admission records for import.">শিক্ষার্থী, শিক্ষক, স্টাফ, ফি, একাডেমিক ও ভর্তি রেকর্ড ইমপোর্টের জন্য প্রস্তুত।</p></div>
+      </div>
+      <div class="timeline-step">
+        <div class="step-num">০৪</div>
+        <div class="step-card"><h3 data-bn="প্রশিক্ষণ ও পাইলট" data-en="Training & Pilot">প্রশিক্ষণ ও পাইলট</h3><p data-bn="নিয়ন্ত্রিত পাইলট লঞ্চের আগে admin, teacher, accounts, admission team ও management প্রশিক্ষণ।" data-en="Train admins, teachers, accounts, admission team and management before controlled pilot launch.">পাইলট লঞ্চের আগে admin, teacher, accounts, admission team ও management প্রশিক্ষণ।</p></div>
+      </div>
+      <div class="timeline-step">
+        <div class="step-num">০৫</div>
+        <div class="step-card"><h3 data-bn="লাইভ ও সাপোর্ট" data-en="Go Live & Support">লাইভ ও সাপোর্ট</h3><p data-bn="সিস্টেম চালু, adoption monitoring, issue resolution, workflow improvement ও long-term support।" data-en="Launch the system, monitor adoption, resolve issues, improve workflows and provide long-term support.">সিস্টেম চালু, adoption monitoring, issue resolution, workflow improvement ও long-term support।</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SECURITY ══════════════════════════ -->
+<section id="security">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag" data-bn="নিরাপত্তা সিস্টেম" data-en="Security System">নিরাপত্তা সিস্টেম</div>
+      <h2 class="section-title"><span class="accent">Smart Soft Ltd.</span><br><span data-bn="সিকিউরিটি সলিউশন" data-en="Security Solution">সিকিউরিটি সলিউশন</span></h2>
+      <p class="section-desc" data-bn="Advanced AloT প্রযুক্তি ব্যবহার করে Smart Soft Ltd. ক্যাম্পাসে একটি নিরাপদ ও স্মার্ট পরিবেশ তৈরি করে।" data-en="Using advanced AloT technologies, Smart Soft Ltd. creates a safer and smarter environment on and off campus.">Advanced AloT প্রযুক্তি ব্যবহার করে ক্যাম্পাসে একটি নিরাপদ ও স্মার্ট পরিবেশ।</p>
+    </div>
+    <div class="security-grid reveal">
+      <div class="security-card"><div class="sc-icon">🛡️</div><h4 data-bn="ব্যাপক নিরাপত্তা" data-en="Comprehensive Security">ব্যাপক নিরাপত্তা</h4><p data-bn="ভিডিও সিকিউরিটিতে ব্লাইন্ড স্পট দূর করুন এবং অপ্রত্যাশিত জরুরি অবস্থায় দ্রুত পদক্ষেপ নিন।" data-en="Eliminate blind spots in video security and take prompt action in emergencies.">ভিডিও সিকিউরিটিতে ব্লাইন্ড স্পট দূর এবং জরুরি অবস্থায় দ্রুত পদক্ষেপ।</p></div>
+      <div class="security-card"><div class="sc-icon">⚡</div><h4 data-bn="দক্ষ ব্যবস্থাপনা" data-en="Efficient Management">দক্ষ ব্যবস্থাপনা</h4><p data-bn="আলাদা আলাদা সিস্টেমগুলোকে একটি প্ল্যাটফর্মে একত্রিত করুন।" data-en="Centralize separate systems into a single platform.">আলাদা আলাদা সিস্টেমগুলোকে একটি প্ল্যাটফর্মে একত্রিত করুন।</p></div>
+      <div class="security-card"><div class="sc-icon">📚</div><h4 data-bn="শিক্ষার পরিবেশ" data-en="Learning Environment">শিক্ষার পরিবেশ</h4><p data-bn="ইন-পার্সন ও রিমোট উভয় শিক্ষার্থীর চাহিদা পূরণ করুন। ক্লাসরুম ইন্টারেক্টিভিটি বাড়ান।" data-en="Meet learning needs for both in-person and remote students. Improve classroom interactivity.">ইন-পার্সন ও রিমোট উভয় শিক্ষার্থীর চাহিদা পূরণ। ক্লাসরুম ইন্টারেক্টিভিটি বাড়ান।</p></div>
+    </div>
+    <div class="campus-icons reveal">
+      <div class="campus-icon-card"><div>🚌</div><h4>স্কুল বাস</h4></div>
+      <div class="campus-icon-card"><div>🚧</div><h4>পেরিমিটার</h4></div>
+      <div class="campus-icon-card"><div>🚪</div><h4>স্কুল গেট</h4></div>
+      <div class="campus-icon-card"><div>🏫</div><h4>ক্যাম্পাস</h4></div>
+      <div class="campus-icon-card"><div>🎛️</div><h4>কন্ট্রোল রুম</h4></div>
+      <div class="campus-icon-card"><div>🏛️</div><h4>ক্লাসরুম</h4></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ BENEFITS ══════════════════════════ -->
+<section id="benefits">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag" data-bn="প্রত্যাশিত ফলাফল" data-en="Expected Outcomes">প্রত্যাশিত ফলাফল</div>
+      <h2 class="section-title" data-bn="ব্যবস্থাপনা, কর্মী, শিক্ষার্থী ও অভিভাবকের জন্য <span class='accent'>স্পষ্ট সুবিধা।</span>" data-en="Clear Benefits for Management, Staff, Students <span class='accent'>and Parents.</span>">ব্যবস্থাপনা, কর্মী, শিক্ষার্থী ও অভিভাবকের জন্য <span class="accent">স্পষ্ট সুবিধা।</span></h2>
+    </div>
+    <div class="benefits-grid reveal">
+      <div class="benefit-card"><div class="benefit-icon">🖥️</div><h3 data-bn="ডিজিটাল নিয়ন্ত্রণ" data-en="Digital Control">ডিজিটাল নিয়ন্ত্রণ</h3><p data-bn="প্রতিষ্ঠানের প্রধান সব ওয়ার্কফ্লো এক নিরাপদ প্ল্যাটফর্মে চলে।" data-en="All major institutional workflows operate from one secure platform.">প্রতিষ্ঠানের প্রধান সব ওয়ার্কফ্লো এক নিরাপদ প্ল্যাটফর্মে চলে।</p></div>
+      <div class="benefit-card"><div class="benefit-icon">💰</div><h3 data-bn="আর্থিক স্বচ্ছতা" data-en="Financial Transparency">আর্থিক স্বচ্ছতা</h3><p data-bn="অনলাইন পেমেন্ট, বকেয়া ট্র্যাকিং, রসিদ ও রিপোর্ট বিভ্রান্তি কমায়।" data-en="Online payment, due tracking, receipts and reports reduce confusion and leakage.">অনলাইন পেমেন্ট, বকেয়া ট্র্যাকিং, রসিদ ও রিপোর্ট বিভ্রান্তি কমায়।</p></div>
+      <div class="benefit-card"><div class="benefit-icon">👨‍👩‍👧</div><h3 data-bn="অভিভাবক আস্থা" data-en="Parent Trust">অভিভাবক আস্থা</h3><p data-bn="উপস্থিতি, ফি, নোটিশ, ফলাফল ও সতর্কতা সময়মতো অভিভাবকের কাছে যায়।" data-en="Attendance, fees, notices, results and alerts reach parents on time.">উপস্থিতি, ফি, নোটিশ, ফলাফল ও সতর্কতা সময়মতো অভিভাবকের কাছে যায়।</p></div>
+      <div class="benefit-card"><div class="benefit-icon">📈</div><h3 data-bn="একাডেমিক স্বচ্ছতা" data-en="Academic Clarity">একাডেমিক স্বচ্ছতা</h3><p data-bn="পরীক্ষা, মার্কশিট, ট্রান্সক্রিপ্ট ও পারফরম্যান্স অ্যানালিটিক্স দ্রুত ও নির্ভরযোগ্য হয়।" data-en="Exams, marksheets, transcripts and performance analytics become faster and more reliable.">পরীক্ষা, মার্কশিট, ট্রান্সক্রিপ্ট ও পারফরম্যান্স অ্যানালিটিক্স দ্রুত ও নির্ভরযোগ্য।</p></div>
+      <div class="benefit-card"><div class="benefit-icon">⚡</div><h3 data-bn="অপারেশনাল গতি" data-en="Operational Speed">অপারেশনাল গতি</h3><p data-bn="প্রশাসন, ভর্তি, যোগাযোগ ও রিপোর্টিংয়ে ম্যানুয়াল কাজ কমে।" data-en="Administration, admission, communication and reporting require less manual effort.">প্রশাসন, ভর্তি, যোগাযোগ ও রিপোর্টিংয়ে ম্যানুয়াল কাজ কমে।</p></div>
+      <div class="benefit-card"><div class="benefit-icon">👁️</div><h3 data-bn="নেতৃত্বের ইনসাইট" data-en="Leadership Insight">নেতৃত্বের ইনসাইট</h3><p data-bn="রিয়েল-টাইম ড্যাশবোর্ডে ব্যবস্থাপনা পুরো প্রতিষ্ঠানের অবস্থা বুঝতে পারে।" data-en="Real-time dashboards help management understand the entire institution's status.">রিয়েল-টাইম ড্যাশবোর্ডে ব্যবস্থাপনা পুরো প্রতিষ্ঠানের অবস্থা বুঝতে পারে।</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ PARTNERS ══════════════════════════ -->
+<section id="partners">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag" data-bn="কর্পোরেট পার্টনার" data-en="Corporate Partners">কর্পোরেট পার্টনার</div>
+      <h2 class="section-title">আমাদের <span class="accent">পার্টনার</span></h2>
+    </div>
+    <div class="partners-grid reveal">
+      <div class="partner-card"><div class="p-icon">🔴</div><h5>Smart Soft Ltd.</h5><p>নিরাপত্তা সরঞ্জাম</p></div>
+      <div class="partner-card"><div class="p-icon">🏦</div><h5>সোনালী ব্যাংক</h5><p>ব্যাংকিং পার্টনার</p></div>
+      <div class="partner-card"><div class="p-icon">📱</div><h5>বিকাশ</h5><p>মোবাইল পেমেন্ট</p></div>
+      <div class="partner-card"><div class="p-icon">💵</div><h5>নগদ</h5><p>ডিজিটাল লেনদেন</p></div>
+      <div class="partner-card"><div class="p-icon">⭐</div><h5>aamarPay</h5><p>পেমেন্ট গেটওয়ে</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ DOCS ═══════════════════════════════ -->
+<section id="docs">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag" data-bn="কোম্পানি ডকুমেন্টেশন" data-en="Company Documentation">কোম্পানি ডকুমেন্টেশন</div>
+      <h2 class="section-title">যাচাইকৃত <span class="accent">প্রতিষ্ঠান</span></h2>
+    </div>
+    <div class="docs-grid reveal">
+      <div class="doc-card"><div class="doc-icon">📜</div><h4>Incorporation Certificate</h4><p>No. C-193781/2024</p><div class="verified-badge">✓ VERIFIED</div></div>
+      <div class="doc-card"><div class="doc-icon">🏪</div><h4>Trade License</h4><p>TRAD/DNCC/041137/2023</p><div class="verified-badge">✓ VERIFIED</div></div>
+      <div class="doc-card"><div class="doc-icon">🧾</div><h4>TIN Certificate</h4><p>TIN: 121621590913</p><div class="verified-badge">✓ VERIFIED</div></div>
+      <div class="doc-card"><div class="doc-icon">💼</div><h4>BIN / VAT Certificate</h4><p>BIN: 006223133-0101</p><div class="verified-badge">✓ VERIFIED</div></div>
+    </div>
+    <div style="margin-top:1.5rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem" class="reveal">
+      <h4 style="margin-bottom:0.5rem;font-size:0.9rem">নিবন্ধিত ঠিকানা</h4>
+      <p style="color:var(--muted);font-size:0.85rem">House No: 8, Road: 17/A, Block-E, Banani, Dhaka-1213, Bangladesh</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ CLOSING ════════════════════════════ -->
+<section id="closing">
+  <div class="closing-bg"></div>
+  <h2 class="closing-title reveal">
+    THANK<br>
+    <span class="line2">YOU.</span>
+  </h2>
+  <p class="closing-name reveal" data-bn="হাসান মাহমুদ — ম্যানেজিং ডিরেক্টর, Smart Soft Limited" data-en="Hasan Mahmud — Managing Director, Smart Soft Limited">হাসান মাহমুদ — ম্যানেজিং ডিরেক্টর, Smart Soft Limited</p>
+  <div style="margin-top:1.5rem;margin-bottom:2rem" class="reveal">
+    <div class="contact-grid" style="max-width:600px;margin:0 auto">
+      <div class="contact-item"><div class="c-icon">🌐</div><span>ওয়েবসাইট</span><strong>smartsoft.bd</strong></div>
+      <div class="contact-item"><div class="c-icon">💬</div><span>WhatsApp</span><strong>01725-713675</strong></div>
+      <div class="contact-item"><div class="c-icon">📘</div><span>Facebook</span><strong>mahmudzohan</strong></div>
+    </div>
+  </div>
+  <div class="closing-links reveal">
+    <a href="https://www.facebook.com/mahmudzohan" target="_blank" class="closing-link">📘 Facebook</a>
+    <a href="https://wa.me/8801725713675" target="_blank" class="closing-link">💬 WhatsApp: 01725-713675</a>
+    <a href="https://smartsoft.bd/" target="_blank" class="closing-link">🌐 smartsoft.bd</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Smart Soft Limited · LEARNER Education System · Innovation in Every Step · Banani, Dhaka-1213</p>
+</footer>
+
+<script>
+// ── LANG TOGGLE ──────────────────────────────────────────
+const langBtn = document.getElementById('langToggle');
+let lang = 'bn';
+function setLang(l) {
+  lang = l;
+  document.documentElement.setAttribute('data-lang', l);
+  langBtn.textContent = l === 'bn' ? 'EN' : 'বাং';
+  document.body.classList.toggle('bn', l === 'bn');
+  document.querySelectorAll('[data-bn][data-en]').forEach(el => {
+    const val = el.getAttribute('data-' + l);
+    if (val) el.innerHTML = val;
+  });
+}
+langBtn.addEventListener('click', () => setLang(lang === 'bn' ? 'en' : 'bn'));
+setLang('bn');
+
+// ── THEME TOGGLE ─────────────────────────────────────────
+const themeBtn = document.getElementById('themeToggle');
+let dark = true;
+themeBtn.addEventListener('click', () => {
+  dark = !dark;
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  themeBtn.textContent = dark ? '☀️' : '🌙';
+});
+
+// ── MOBILE MENU ──────────────────────────────────────────
+const menuBtn = document.getElementById('menuToggle');
+const drawer = document.getElementById('mobileDrawer');
+menuBtn.addEventListener('click', () => {
+  drawer.classList.toggle('open');
+});
+drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => drawer.classList.remove('open')));
+document.addEventListener('click', e => {
+  if (!menuBtn.contains(e.target) && !drawer.contains(e.target)) drawer.classList.remove('open');
+});
+
+// ── PROGRESS BAR ─────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  const scrollable = document.documentElement.scrollHeight - innerHeight;
+  const pct = Math.max(0, Math.min(100, (scrollY / scrollable) * 100));
+  document.querySelector('.progress').style.setProperty('--progress', pct + '%');
+  document.querySelector('.progress').style.width = pct + '%';
+}, { passive: true });
+
+// ── SCROLL REVEAL ────────────────────────────────────────
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 70);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+// ── ANIMATED COUNTERS ─────────────────────────────────────
+function animateCounter(el, target) {
+  const suffix = target === 24 ? '/7' : target === 360 ? '°' : target === 100 ? '%' : '';
+  let start = 0;
+  const dur = 900;
+  const stepTime = 16;
+  const steps = dur / stepTime;
+  const inc = target / steps;
+  const timer = setInterval(() => {
+    start = Math.min(start + inc, target);
+    el.textContent = Math.floor(start) + suffix;
+    if (start >= target) clearInterval(timer);
+  }, stepTime);
+}
+const counterObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('[data-count]').forEach(el => {
+        animateCounter(el, Number(el.getAttribute('data-count')));
+      });
+      counterObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+const dashEl = document.querySelector('.dashboard-card');
+if (dashEl) counterObs.observe(dashEl);
+
+// ── TEMPLATE SWITCHER ─────────────────────────────────────
+const tplData = {
+  school: {navBg:'#1a3a7a',logo:'🏫 স্কুল পোর্টাল',name:'Model Government High School',sub:'Dhaka, Bangladesh',btnColor:'#FF3A5C',students:'2,500+'},
+  college: {navBg:'#1a5c3a',logo:'🎓 কলেজ পোর্টাল',name:'Govt. Begum Rokeya College, Rangpur',sub:'Rangpur, Bangladesh',btnColor:'#00C4B4',students:'5,200+'},
+  madrasa: {navBg:'#3d1a00',logo:'🕌 মাদ্রাসা পোর্টাল',name:'তামিরুল মিল্লাত কামিল মাদ্রাসা',sub:'Tongi, Gazipur-1712',btnColor:'#F0A500',students:'3,800+'}
+};
+function switchTpl(btn, key) {
+  document.querySelectorAll('.tsd-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const d = tplData[key];
+  document.getElementById('tplNav').style.background = d.navBg;
+  document.getElementById('tplLogo').textContent = d.logo;
+  document.getElementById('tplName').textContent = d.name;
+  document.getElementById('tplSub').textContent = d.sub;
+  document.getElementById('tplBtn1').style.background = d.btnColor;
+  document.getElementById('tplS1').textContent = d.students;
+}
+
+// ── ACTIVE NAV LINKS ──────────────────────────────────────
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 120) cur = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+  });
+}, { passive: true });
+</script>
+</body>
+</html>

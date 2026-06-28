@@ -1,4 +1,4 @@
-cat > /mnt/user-data/outputs/smartsoft_learner.html << 'HTMLEOF'
+
 <!DOCTYPE html>
 <html lang="bn" data-theme="dark" data-lang="bn">
 <head>
@@ -7,7 +7,7 @@ cat > /mnt/user-data/outputs/smartsoft_learner.html << 'HTMLEOF'
 <meta name="description" content="Smart Soft Limited — LEARNER Education ERP & Digital Institution Management System. বাংলাদেশের শীর্ষস্থানীয় শিক্ষা প্রযুক্তি প্রতিষ্ঠান।">
 <title>Smart Soft Limited — LEARNER Education ERP</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;900&family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;900&family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 /* ── RESET & TOKENS ─────────────────────────────────────── */
@@ -37,7 +37,7 @@ cat > /mnt/user-data/outputs/smartsoft_learner.html << 'HTMLEOF'
   --muted:#888899;
   --heading-font:'Bebas Neue',sans-serif;
   --body-font:'Outfit',sans-serif;
-  --bangla-font:'Hind Siliguri','Tiro Bangla',serif;
+  --bangla-font:'Noto Sans Bengali','Hind Siliguri','Tiro Bangla',sans-serif;
   --radius:16px;
   --glow:0 0 40px rgba(255,58,92,0.18);
   --shadow:0 24px 70px rgba(0,0,0,0.34);
@@ -68,7 +68,9 @@ body{
   overflow-x:hidden;
   transition:background 0.4s,color 0.4s;
 }
-body.bn{font-family:var(--bangla-font)}
+body.bn, body.bn h1, body.bn h2, body.bn h3, body.bn h4, body.bn h5, body.bn h6, body.bn p, body.bn a, body.bn span, body.bn strong, body.bn small, body.bn button, body.bn label, body.bn input{
+  font-family:var(--bangla-font) !important;
+}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block;height:auto;border-radius:12px}
 img.responsive-img{width:100%;height:auto;max-width:100%;display:block;border-radius:12px}
@@ -90,6 +92,67 @@ body::before{
   width:var(--progress,0%);height:3px;
   background:linear-gradient(90deg,var(--red),var(--gold),var(--teal));
   box-shadow:0 0 18px rgba(255,58,92,0.42);
+}
+
+.preloader{
+  position:fixed;inset:0;
+  z-index:1100;
+  display:grid;
+  place-items:center;
+  background:radial-gradient(circle at top left,rgba(255,58,92,0.16),transparent 28%),
+              radial-gradient(circle at bottom right,rgba(0,196,180,0.18),transparent 32%),
+              var(--bg);
+  color:var(--text);
+  text-align:center;
+  padding:1.5rem;
+  overflow:hidden;
+  transition:opacity .6s ease,visibility .6s ease;
+}
+.preloader::before{
+  content:'';
+  position:absolute;inset:0;
+  background:rgba(10,10,15,.94);
+}
+.preloader.hidden{opacity:0;visibility:hidden;pointer-events:none;}
+.preloader-content{
+  position:relative;
+  z-index:1;
+  max-width:640px;
+  animation:preloaderPulse 2.5s ease-in-out infinite;
+}
+.preloader-title{
+  font-family:var(--heading-font);
+  font-size:clamp(2.4rem,6vw,4.2rem);
+  line-height:1.05;
+  letter-spacing:0.08em;
+  margin-bottom:1rem;
+  color:var(--red);
+  text-transform:uppercase;
+  text-shadow:0 0 24px rgba(255,58,92,0.16);
+}
+.preloader-sub{
+  font-family:var(--bangla-font);
+  font-size:clamp(1rem,2vw,1.25rem);
+  line-height:1.8;
+  color:var(--text);
+  opacity:0.95;
+}
+.preloader-line{
+  width:90px;
+  height:4px;
+  margin:1.5rem auto 0;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--red),var(--gold),var(--teal));
+  box-shadow:0 0 28px rgba(255,58,92,0.35);
+  animation:preloaderGlow 1.6s ease-in-out infinite;
+}
+@keyframes preloaderPulse{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+}
+@keyframes preloaderGlow{
+  0%,100%{opacity:0.95;transform:scaleX(1);}
+  50%{opacity:0.45;transform:scaleX(1.25);}
 }
 
 /* ── NAV ───────────────────────────────────────────────── */
@@ -665,35 +728,132 @@ section:nth-child(even){background:var(--bg2)}
 
 /* ── CONTACT / CLOSING ──────────────────────────────────── */
 #closing{
-  min-height:70vh;display:flex;flex-direction:column;
-  justify-content:center;align-items:center;
-  text-align:center;padding:6rem 2rem;
-  background:var(--bg);position:relative;overflow:hidden;
+  min-height:70vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:6rem 1.5rem;
+  background:linear-gradient(180deg,rgba(5,5,10,.98),rgba(10,10,15,1));
+  position:relative;
+  overflow:hidden;
+}
+#closing::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at 20% 20%,rgba(255,58,92,0.10),transparent 22%),
+              radial-gradient(circle at 80% 15%,rgba(0,196,180,0.12),transparent 18%),
+              radial-gradient(circle at 50% 85%,rgba(240,165,0,0.08),transparent 22%);
+  pointer-events:none;
 }
 .closing-bg{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(255,58,92,0.06) 0%,transparent 65%);pointer-events:none}
 .closing-title{
-  font-family:var(--heading-font);font-size:clamp(4rem,12vw,9rem);
-  line-height:0.9;letter-spacing:2px;animation:fadeUp 0.8s both;
+  font-family:var(--heading-font);
+  font-size:clamp(3.4rem,9vw,7rem);
+  line-height:0.95;
+  letter-spacing:0.18em;
+  animation:fadeUp 0.8s both;
+  margin-bottom:1rem;
+  color:#ffffff;
+  text-shadow:0 0 24px rgba(255,255,255,0.06);
 }
 .closing-title .line2{color:var(--red)}
-.closing-name{font-size:1rem;font-weight:300;color:var(--muted);margin-top:1.5rem;letter-spacing:2px}
-.closing-links{display:flex;gap:1.25rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem}
-.closing-link{
-  display:flex;align-items:center;gap:0.5rem;
-  background:var(--surface);border:1px solid var(--border);
-  padding:0.6rem 1.25rem;border-radius:10px;font-size:0.85rem;font-weight:500;
-  transition:all 0.2s;
+.closing-name{
+  font-size:1rem;
+  font-weight:500;
+  color:rgba(255,255,255,0.92);
+  margin-top:1rem;
+  letter-spacing:0.22em;
+  max-width:720px;
 }
-.closing-link:hover{border-color:var(--red);color:var(--red)}
-.contact-grid{display:grid;gap:1rem}
-@media(min-width:760px){.contact-grid{grid-template-columns:1fr 1fr 1fr}}
-.contact-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;text-align:center;transition:border-color 0.2s}
-.contact-item:hover{border-color:var(--red)}
-.contact-item .c-icon{font-size:1.5rem;margin-bottom:0.5rem}
-.contact-item span{display:block;font-size:0.7rem;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:0.4rem}
-.contact-item strong{font-size:0.9rem}
+.closing-panel{
+  width:min(100%,900px);
+  margin-top:2rem;
+  display:grid;
+  gap:1rem;
+}
+.contact-grid{
+  display:grid;
+  gap:1rem;
+  width:100%;
+}
+@media(min-width:760px){.contact-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+.contact-item{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:24px;
+  padding:1.75rem 1.5rem;
+  text-align:center;
+  transition:transform 0.35s ease,background 0.35s ease,border-color 0.35s ease,box-shadow 0.35s ease;
+  box-shadow:0 28px 70px rgba(0,0,0,0.16);
+  min-height:170px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.contact-item:hover{
+  transform:translateY(-7px);
+  border-color:rgba(255,58,92,0.35);
+  background:rgba(255,255,255,0.08);
+  box-shadow:0 32px 80px rgba(0,0,0,0.24);
+}
+.contact-item .c-icon{
+  width:60px;
+  height:60px;
+  display:grid;
+  place-items:center;
+  margin:0 auto 1rem;
+  border-radius:18px;
+  background:rgba(255,58,92,0.14);
+  color:var(--red);
+  font-size:1.5rem;
+}
+.contact-item span{
+  display:block;
+  font-size:0.78rem;
+  color:rgba(255,255,255,0.8);
+  letter-spacing:1.6px;
+  text-transform:uppercase;
+  margin-bottom:0.55rem;
+}
+.contact-item strong{
+  font-size:1.05rem;
+  color:#ffffff;
+  font-weight:700;
+  line-height:1.3;
+}
+.closing-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:1rem;
+  justify-content:center;
+  margin-top:2rem;
+}
+.closing-link{
+  display:inline-flex;
+  align-items:center;
+  gap:0.5rem;
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.16);
+  padding:0.95rem 1.4rem;
+  border-radius:999px;
+  font-size:0.9rem;
+  font-weight:600;
+  color:#f6f7fb;
+  transition:transform 0.25s ease,background 0.25s ease,border-color 0.25s ease,color 0.25s ease,box-shadow 0.25s ease;
+  box-shadow:0 20px 40px rgba(0,0,0,0.12);
+}
+.closing-link:hover{
+  transform:translateY(-3px);
+  background:rgba(255,58,92,0.16);
+  border-color:rgba(255,58,92,0.5);
+  color:#ffffff;
+}
 
 /* ── FOOTER ─────────────────────────────────────────────── */
+footer{background:linear-gradient(180deg,rgba(10,10,15,.95),var(--bg2));border-top:1px solid rgba(255,255,255,0.08);padding:2rem 1.5rem;text-align:center;font-size:0.82rem;color:rgba(255,255,255,0.82)}
 footer{background:var(--bg2);border-top:1px solid var(--border);padding:2rem;text-align:center;font-size:0.78rem;color:var(--muted)}
 
 /* ── ANIMATIONS ─────────────────────────────────────────── */
@@ -724,6 +884,13 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:2rem;tex
 </style>
 </head>
 <body>
+<div class="preloader" id="preloader">
+  <div class="preloader-content">
+    <div class="preloader-title">LearnER & Smart Soft Ltd.</div>
+    <div class="preloader-sub">শিক্ষা ব্যবস্থাপনায় আধুনিক প্রযুক্তির নির্ভরযোগ্য সঙ্গী</div>
+    <div class="preloader-line"></div>
+  </div>
+</div>
 
 <!-- Progress bar -->
 <div class="progress"></div>
@@ -1170,16 +1337,13 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:2rem;tex
     <div class="template-grid reveal">
       <div class="template-card">
         <div class="template-img" style="background:linear-gradient(135deg,#1a3a7a,#0d1f4a)">SCHOOL<div class="tpl-label">Template 01</div></div>
-        <div class="template-info"><h4>স্কুল টেমপ্লেট</h4><p>প্রাথমিক ও মাধ্যমিক বিদ্যালয়ের জন্য</p></div>
+        <div class="template-info"><h4>Template 01</h4><p>Government Authorized School/College/University Template</p></div>
       </div>
       <div class="template-card">
         <div class="template-img" style="background:linear-gradient(135deg,#1a5c3a,#0d3a22)">COLLEGE<div class="tpl-label">Template 02</div></div>
-        <div class="template-info"><h4>কলেজ টেমপ্লেট</h4><p>কলেজ ও বিশ্ববিদ্যালয়ের জন্য</p></div>
+        <div class="template-info"><h4>Template 02</h4><p>Government Authorized College Template</p></div>
       </div>
-      <div class="template-card">
-        <div class="template-img" style="background:linear-gradient(135deg,#5c1a1a,#3a0d0d)">MADRASA<div class="tpl-label">Template 03</div></div>
-        <div class="template-info"><h4>মাদ্রাসা টেমপ্লেট</h4><p>কামিল মাদ্রাসা ও দ্বীনি প্রতিষ্ঠানের জন্য</p></div>
-      </div>
+     
     </div>
 
     <!-- Live Template Switcher -->
@@ -1350,11 +1514,11 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:2rem;tex
     <span class="line2">YOU.</span>
   </h2>
   <p class="closing-name reveal" data-bn="হাসান মাহমুদ — ম্যানেজিং ডিরেক্টর, Smart Soft Limited" data-en="Hasan Mahmud — Managing Director, Smart Soft Limited">হাসান মাহমুদ — ম্যানেজিং ডিরেক্টর, Smart Soft Limited</p>
-  <div style="margin-top:1.5rem;margin-bottom:2rem" class="reveal">
-    <div class="contact-grid" style="max-width:600px;margin:0 auto">
-      <div class="contact-item"><div class="c-icon">🌐</div><span>ওয়েবসাইট</span><strong>smartsoft.bd</strong></div>
+  <div class="closing-panel reveal">
+    <div class="contact-grid">
+      <div class="contact-item"><div class="c-icon">🌐</div><span>ওয়েবসাইট</span><strong> <a href="https://smartsoft.bd/" target="_blank">https://smartsoft.bd/</a> </strong></div>
       <div class="contact-item"><div class="c-icon">💬</div><span>WhatsApp</span><strong>01725-713675</strong></div>
-      <div class="contact-item"><div class="c-icon">📘</div><span>Facebook</span><strong>mahmudzohan</strong></div>
+      <div class="contact-item"><div class="c-icon">📘</div><span>Facebook</span><strong> <a href="https://www.facebook.com/mahmudzohan" target="_blank">Hasan Mahmud</a> </strong></div>
     </div>
   </div>
   <div class="closing-links reveal">
@@ -1480,6 +1644,15 @@ window.addEventListener('scroll', () => {
     a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
   });
 }, { passive: true });
+
+const preloader = document.getElementById('preloader');
+window.addEventListener('load', () => {
+  if (!preloader) return;
+  setTimeout(() => {
+    preloader.classList.add('hidden');
+    setTimeout(() => preloader.remove(), 700);
+  }, 2200);
+});
 </script>
 </body>
 </html>

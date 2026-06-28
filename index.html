@@ -74,7 +74,7 @@ body.bn, body.bn h1, body.bn h2, body.bn h3, body.bn h4, body.bn h5, body.bn h6,
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block;height:auto;border-radius:12px}
 img.responsive-img{width:100%;height:auto;max-width:100%;display:block;border-radius:12px}
-.nav-logo img{width:56px;height:auto;display:block;border-radius:8px}
+.nav-logo img{width:auto;height:34px;max-width:140px;display:block;border-radius:8px;object-fit:contain}
 .hero-img{width:min(480px,100%);height:auto;margin:1.75rem auto 0;display:block;border-radius:20px}
 h1,h2,h3,h4,h5,h6{margin:0}
 p{margin:0}
@@ -119,6 +119,14 @@ body::before{
   z-index:1;
   max-width:640px;
   animation:preloaderPulse 2.5s ease-in-out infinite;
+}
+.preloader-logo-img{
+  width:min(320px,72vw);
+  height:auto;
+  display:block;
+  margin:0 auto 1rem;
+  border-radius:16px;
+  filter:drop-shadow(0 10px 26px rgba(255,58,92,0.18));
 }
 .preloader-title{
   font-family:var(--heading-font);
@@ -889,7 +897,8 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:2rem;tex
 <body>
 <div class="preloader" id="preloader">
   <div class="preloader-content">
-    <div class="preloader-title">LearnER & Smart Soft Ltd.</div>
+    <img class="preloader-logo-img" src="assest/LearnEr_logo.png" alt="LearnER logo">
+    <div class="preloader-title">Smart Soft Ltd.</div>
     <div class="preloader-sub">শিক্ষা ব্যবস্থাপনায় আধুনিক প্রযুক্তির নির্ভরযোগ্য সঙ্গী</div>
     <div class="preloader-line"></div>
   </div>
@@ -901,13 +910,7 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:2rem;tex
 <!-- NAV -->
 <nav>
   <div class="nav-logo">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-      <rect x="2" y="2" width="9" height="9" rx="2" fill="var(--red)"/>
-      <rect x="13" y="2" width="9" height="9" rx="2" fill="var(--red)" opacity="0.5"/>
-      <rect x="2" y="13" width="9" height="9" rx="2" fill="var(--red)" opacity="0.5"/>
-      <rect x="13" y="13" width="9" height="9" rx="2" fill="var(--red)"/>
-    </svg>
-   <img class="nav-logo-img" src="assest/smaortsoft_logo.jpeg" alt="Smart Soft logo" srcset="">
+    <img class="nav-logo-img" src="assest/smaortsoft_logo.jpeg" alt="Smart Soft logo">
   </div>
   <div class="nav-links">
     <a href="#about" data-bn="পরিচিতি" data-en="About">পরিচিতি</a>

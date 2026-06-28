@@ -606,11 +606,11 @@ section:nth-child(even){background:var(--bg2)}
 .rcd-row .val.pass{color:#4ade80}
 
 /* ── WEBSITE TEMPLATES ──────────────────────────────────── */
-.template-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:2rem}
-@media(min-width:768px){.template-grid{grid-template-columns:repeat(3,1fr)}}
-.template-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:transform 0.3s ease,border-color 0.3s ease,box-shadow 0.3s ease;box-shadow:var(--soft-shadow)}
+.template-grid{display:grid;grid-template-columns:1fr;gap:2rem;margin-top:2rem;justify-items:center;max-width:900px;margin-left:auto;margin-right:auto;padding:0 1rem}
+@media(min-width:900px){.template-grid{grid-template-columns:repeat(2,1fr)}}
+.template-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:transform 0.3s ease,border-color 0.3s ease,box-shadow 0.3s ease;box-shadow:var(--soft-shadow);width:100%;max-width:400px}
 .template-card:hover{transform:translateY(-6px);border-color:var(--blue);box-shadow:0 16px 48px rgba(26,86,219,0.2)}
-.template-img{height:clamp(220px,55vw,360px);display:flex;align-items:center;justify-content:center;font-family:var(--heading-font);font-size:1.6rem;letter-spacing:2px;color:rgba(255,255,255,0.7);position:relative;overflow:hidden;background-size:contain;background-position:center;background-repeat:no-repeat}
+.template-img{height:clamp(240px,60vw,380px);display:flex;align-items:center;justify-content:center;font-family:var(--heading-font);font-size:1.6rem;letter-spacing:2px;color:rgba(255,255,255,0.7);position:relative;overflow:hidden;background-size:contain;background-position:center;background-repeat:no-repeat}
 .template-img img{width:100%;height:100%;object-fit:contain;display:block;transition:transform 0.45s cubic-bezier(0.2,0.8,0.2,1);filter:brightness(0.95)}
 .template-card:hover .template-img img{transform:scale(1.05);filter:brightness(1)}
 .tpl-label{position:absolute;bottom:12px;right:12px;font-family:var(--body-font);font-size:0.75rem;font-weight:700;background:rgba(0,0,0,0.5);color:#fff;padding:6px 12px;border-radius:6px;letter-spacing:1.2px;text-transform:uppercase;backdrop-filter:blur(8px)}
